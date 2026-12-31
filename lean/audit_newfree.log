@@ -1,0 +1,5 @@
+'NewFree956.witness_956_pass' depends on axioms: [propext, Classical.choice]
+'NewFree956.witness_956_order' does not depend on any axioms
+'NewFree956.witness_956_strict' does not depend on any axioms
+'NewFree956.witness_956_two_torsion' does not depend on any axioms
+'NewFree956.witness_932_pass' depends on axioms: [propext, Classical.choice]

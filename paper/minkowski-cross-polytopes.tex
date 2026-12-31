@@ -1,0 +1,755 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Lattice Cross-Polytopes in Dimensions Six and Seven: Classifications, Bounds, and Structural Reductions},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Admissible superlattices for the unit cross-polytope in dimensions six and seven, Fourier upper bounds, and asymptotic estimates},
+  pdfkeywords={lattice cross-polytope, Lee metric, Minkowski, admissible superlattice, Delsarte linear programming, Fourier analysis, finite abelian group}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[Lattice Cross-Polytopes in Dimensions Six and Seven]{Lattice Cross-Polytopes in Dimensions Six and Seven:\\Classifications, Certified Bounds, and Structural Reductions}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{31 December 2026}
+\subjclass[2020]{11H06, 11H31, 52C17, 94B05, 94B75}
+\keywords{lattice cross-polytope, Lee metric, Minkowski, admissible superlattice, Delsarte linear programming, trigonometric polynomials, finite abelian group}
+
+\begin{document}
+
+\begin{abstract}
+Let $B_1^n = \{x \in \R^n : \sum_{i=1}^n |x_i| \le 1\}$ be the unit $n$-dimensional cross-polytope.
+A superlattice $\Lambda \supset \Z^n$ of finite index $N = [\Lambda : \Z^n]$ is \emph{ordinary admissible} if $\Lambda \cap \operatorname{int}(B_1^n) = \{0\}$, and \emph{free admissible} if $\Lambda \cap B_1^n = \{0, \pm e_1, \dots, \pm e_n\}$.
+Denote the maximum indices by $p_n$ (ordinary) and $p_n^*$ (free).
+We present a unified, computer-assisted study addressing the problem stemming from Minkowski's 1907 classification of lattice octahedra in dimension three:
+(1) in dimension six, we complete the non-Case-1 classification ($135{,}658$ ordinary and $4{,}204$ free classes up to signed coordinate permutations), yielding the unrestricted maxima $p_6 = 256$ (attained in seven classes, exceeding the Case-1 maximum $210$) and $p_6^* = 194$ (unique), and noting that the five-dimensional ordinary maximum is $p_5 = 64$ rather than $48$;
+(2) in dimension seven, we determine the complete attainable order spectra for all binary ranks $r = \dim_{\F_2} (\Lambda/\Z^7)[2] \ge 3$ (ordinary maximum $1536$ across seven classes, rank-three ordinary maximum $1296$, rank-three free maximum $888$, rank-four free maximum $544$), complete the equality classification at order $1536$ across all ranks, establish the improved free lower bound $p_7^* \ge 964$ (beating $915$ via two explicit cyclic classes, alongside three non-Case-1 rank-two classes at $956$), and certify tighter Fourier upper bounds giving $1536 \le p_7 \le 2892$ and $964 \le p_7^* \le 2882$ (with sharper parity, noncyclic, all-ones, and character-relation bounds);
+(3) for the remaining seven-dimensional binary ranks $0, 1, 2$, we prove general $r$-pivot triangular dyadic extension, composite parent inheritance, five-prefix/doubling bounds for prime-order cyclic parts, a hyperplane-slice packing theorem, and exact elementary $p$-group exclusions, verify six continuous $\T^6$ slice bounds (including annihilators $(1,1,0,\dots,0)$ with $|G| < 998.73$, $(1,1,1,0,\dots,0)$ with $|G| < 1469.04$, and $(2,1,0,\dots,0)$ with $|G| < 1527.16$) and five finite-torus Delsarte bounds ($(\Z/9\Z)^7 \le 1515$), reduce the odd noncyclic census from $487$ to $325$ open shapes (no four-generator ordinary, three-generator free, or $s_1 \ge 15$ pair shapes), and close rank-one weight-two primes $769 \le p \le 1459$ and rank-two primes $251 \le p \le 727$;
+(4) asymptotically, we prove via a rotated spherical-kernel argument and a certified exact rational $24$-direction shifted-Legendre construction that $1/2 \le \liminf (p_n^*/n!)^{1/n} = \liminf (p_n/n!)^{1/n} \le \limsup (p_n^*/n!)^{1/n} = \limsup (p_n/n!)^{1/n} < 0.694606$.
+Unrestricted $p_7$ and $p_7^*$ (in rank $0$ odd cyclic primes and composites, the remaining $325$ odd noncyclic shapes, rank $1$, and rank-two composites and higher dyadic lifts), exact maxima for $n \ge 8$, and the exact asymptotic base remain open.
+\end{abstract}
+
+\maketitle
+\enlargethispage{4pt}
+
+\section{Introduction}\label{sec:intro}
+
+In \emph{Diophantische Approximationen} \cite{Minkowski1907} (announced in \cite{Minkowski1904}), Hermann Minkowski classified all three-dimensional lattices containing the vertices of a centered lattice octahedron and no further nonzero lattice points inside or on its boundary.
+In coordinates where the octahedron is the unit cross-polytope $B_1^n = \{x \in \R^n : |x_1| + \dots + |x_n| \le 1\}$, a lattice admitting $B_1^n$ is a superlattice $\Lambda \supset \Z^n$ of finite index $N = [\Lambda : \Z^n]$.
+Writing $\T = \R/\Z$, $\|t\| = \min_{z \in \Z} |t - z|$, and $L(x) = \sum_{i=1}^n \|x_i\|$, coordinatewise rounding identifies the shortest representative of $x + \Z^n$ with $L(x)$, and the lifts of $0$ in $B_1^n$ are precisely $0$ and $\pm e_1, \dots, \pm e_n$.
+Hence the quotient $G = \Lambda/\Z^n \le \T^n$ satisfies:
+\begin{itemize}
+\item \emph{ordinary admissibility:} $L(x) \ge 1$ for all $x \in G \setminus \{0\}$;
+\item \emph{free admissibility:} $L(x) > 1$ for all $x \in G \setminus \{0\}$.
+\end{itemize}
+Equivalence is taken under signed coordinate permutations (the hyperoctahedral group of order $2^n n!$).
+Write $p_n$ and $p_n^*$ for the maximum orders of ordinary and free admissible finite subgroups of $\T^n$, respectively.
+Disjointness of the open balls $\{y : \|y\|_1 < 1/2\}$ of volume $1/n!$ gives $p_n^* \le p_n \le n!$, ensuring existence of maxima.
+A subgroup $G$ belongs to \emph{Case~1} if some coordinate projection $G \to \T$ is injective; this forces $G$ to be cyclic with a generator having a unit numerator.
+
+Minkowski proved $p_3^* = 2$ (the body-centered cubic lattice $\Z^3 + \frac{1}{2}\Z(1,1,1)$).
+Brunngraber \cite{Brunngraber1944}, Wolff \cite{Wolff1954}, and Mordell \cite{Mordell1960} established $p_4^* = 5$.
+Bantegnie \cite{Bantegnie1968} studied dimension five, quoting $p_5^* = 41$ and the Case-1/cyclic ordinary value $48$.
+In dimension six, Wang, Xiang, and Zhang \cite{WXZ2026} reported a Case-1 classification yielding maxima $194$ ($108{,}986$ free classes) and $210$ ($410{,}366$ ordinary classes), and corrected an entry in Bantegnie's five-dimensional list.
+Asymptotically, Blichfeldt \cite{Blichfeldt1936} established the exponential upper base $\limsup_{n\to\infty} (p_n/n!)^{1/n} \le \sqrt{2e/(3\pi)} \approx 0.7595$ (for non-lattice packings of cross-polytopes see Fejes T\'oth, Fodor, and V\'igh \cite{FTFV2015}, and for constructive lower-bound improvements via Reed--Solomon codes and Sidon sets see Kova\v{c}evi\'c \cite{Kovacevic2022}), while Cusick and Wolfskill \cite{CusickWolfskill1988} established the lower base $\liminf_{n\to\infty} (p_n^*/n!)^{1/n} \ge 1/2$ via $p_n^* \ge n!/2^n$.
+
+Three principal questions arise from this lineage:
+\begin{enumerate}
+\item[(Q1)] Classify non-Case-1 admissible superlattices in $n = 6$ to determine the unrestricted maxima $p_6$ and $p_6^*$.
+\item[(Q2)] Determine exact values of $p_n$ and $p_n^*$ for $n \ge 7$ (starting with $n = 7$, where $7! = 5040$).
+\item[(Q3)] Narrow or determine $\limsup_{n\to\infty} (p_n^*/n!)^{1/n}$ and $\limsup_{n\to\infty} (p_n/n!)^{1/n}$.
+\end{enumerate}
+
+This paper resolves (Q1) completely (via dual-verified computer-assisted enumeration and exact Python witness replay), settles (Q2) completely in $n = 7$ for all binary ranks $r = \dim_{\F_2} G[2] \ge 3$ and for equality at $1536$, improves the free lower bound in $n = 7$ to $p_7^* \ge 964$ (with the $964$ witnesses kernel-checked in \texttt{NewFree964} and the $956, 932$ witnesses kernel-checked in \texttt{NewFree956} under Lean~4.37.1) and both Fourier upper bounds to $p_7 \le 2892$ and $p_7^* \le 2882$, carries out extensive structural, continuous-slice, finite-torus, and exhaustive reductions on binary ranks $0, 1, 2$, and improves the upper base in (Q3) from $0.7595$ to strictly below $0.694606$ while equating the ordinary and free liminfs and limsups.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exact values and current bounds for $p_n$ (ordinary), $p_n^*$ (free), and odd-order maxima $p_n^{\mathrm{odd}}$.}\label{tab:overview}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$n$ & $p_n$ & $p_n^*$ & $p_n^{\mathrm{odd}}$ (ord) & $p_n^{\mathrm{odd}}$ (free) & Status \\
+\midrule
+$3$ & $4$ & $2$ & $3$ & $1$ & Minkowski \cite{Minkowski1904,Minkowski1907} ($p_3^*=2$); $p_3=4$ \\
+$4$ & $[18, 24]$ & $5$ & $9$ & $5$ & Mordell \cite{Mordell1960} ($p_4^*=5$); $p_4 \ge 18$ ($C_6 \times C_3$) \\
+$5$ & $64$ & $41$ & $41$ & $41$ & Noncyclic $64$ exceeds Case-1 $48$; exact \\
+$6$ & $256$ & $194$ & $195$ & $181$ & Complete non-Case-1; exceeds Case-1 $210$ \\
+$7$ & $[1536, 2892]$ & $[964, 2882]$ & $[915, 2885]$ & $[915, 2879]$ & $r \ge 3$ and $1536$ complete; $r \le 2$ open \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Verification tiers]
+Throughout, we distinguish four verification tiers:
+(a) \emph{written proofs} contained in this paper (all structural, extension, packing, Fourier, and asymptotic arguments);
+(b) \emph{stock kernel-checked Lean~4 formalizations} (zero custom axioms, strictly within the standard axioms $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$, for explicit witness groups and the general realization and Fourier-doubling implications);
+(c) \emph{exact integer, rational-interval, and 192-bit Arb certificates} replayed independently under optimized Python with zero reliance on floating-point optimization output; and
+(d) \emph{exhaustive C++20 enumerations} with deterministic coverage arguments and replay logs.
+No result in this paper relies on an incomplete or timed-out computation.
+\end{remark}
+
+\section{Dimensions Five and Six: Exact Classifications}\label{sec:dim6}
+
+Write $w_D(a) = \min(a \bmod D, (-a) \bmod D)$ for the folded residue modulo $D$.
+For a finite subgroup $G \le \T^n$, the condition $L(x) \ge 1$ (resp.\ $L(x) > 1$) at denominator $D$ is equivalent to the integer inequality $\sum_{i=1}^n w_D(D x_i) \ge D$ (resp.\ $\ge D + 1$).
+
+\begin{theorem}[Unrestricted dimension six; computer-assisted]\label{thm:dim6}
+Up to signed coordinate permutations, the finite admissible subgroups of $\T^6$ partition as in Table~\ref{tab:dim6}.
+In particular,
+\[
+  p_6 = 256, \qquad p_6^* = 194.
+\]
+The ordinary maximum $256$ is attained by exactly seven non-Case-1 classes (strictly exceeding the Case-1 maximum $210$), and the free maximum $194$ is attained uniquely by the Case-1 cyclic group generated by $(1, 35, 61, 75, 81, 91)/194$ (minimum $196/194$, attained $12$ times).
+The largest free non-Case-1 class has order $160$ and is unique, generated over $80$ by $(0,0,40,40,40,0)$ and $(1,5,6,14,28,31)$ (minimum $83/80$).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete classification of nontrivial admissible subgroups of $\T^6$ up to signed coordinate permutations.}\label{tab:dim6}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Family & Ordinary classes & Max ord & Free classes & Max free \\
+\midrule
+Faithful cyclic (Case 1) & $410{,}366$ & $210$ & $108{,}986$ & $194$ \\
+Non-faithful cyclic & $8{,}798$ & $198$ & $94$ & $150$ \\
+Noncyclic & $126{,}860$ & $256$ & $4{,}110$ & $160$ \\
+\midrule
+Combined non-Case-1 & $135{,}658$ & $256$ & $4{,}204$ & $160$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An explicit order-$256$ ordinary subgroup of $\T^6$ arises from the general family
+\begin{equation}\label{eq:dyadic-family}
+  (x, y) \longmapsto \bigl(x,\, (2^i x + 2^{k-1-i} y)_{0 \le i < k},\, y\bigr) \in \T^{k+2},
+  \qquad x, y \in 2^{-k}\Z/\Z,
+\end{equation}
+which yields ordinary admissible subgroups of order $4^k$ in dimension $n = k + 2$ for every $k \ge 1$ (giving $p_5 \ge 64$, $p_6 \ge 256$, and $p_7 \ge 1024$).
+Indeed, for $k = 1$, \eqref{eq:dyadic-family} is the even binary code scaled by $1/2$.
+For $k \ge 2$, if both numerators are odd, pairing $x$ and $y$ with their adjacent interior terms gives two pairs each contributing $1/2$; if the $y$-numerator is even, the first two coordinates both equal $x$, and replacing them by $2x$ does not increase length and reduces to $(2x, y)$ at $k - 1$ (with the kernel case $x = 1/2$ already giving weight $1$ on those two coordinates); reversal handles even $x$-numerator.
+At $k = 1$ ($n = 3$), \eqref{eq:dyadic-family} gives the even binary code $\frac{1}{2}\{000,110,101,011\}$ of order $4$, and orders $5$ and $6$ fail (at order $5$, $L(g) + L(2g) \le 9/5 < 2$; at order $6$, three coordinates nonzero mod $3$ with at least two odd give folded numerator sum at most $1+1+2 = 4 < 6$), proving $p_3 = 4$.
+At $k = 2$ ($n = 4$), \eqref{eq:dyadic-family} gives $p_4 \ge 16$; moreover, taking the ternary tetracode $T = \langle (1,1,1,0), (0,1,2,1) \rangle \le \F_3^4$ (all nonzero words of weight $3$) gives the ordinary admissible group $T/3 \oplus \langle (1,1,1,1)/2 \rangle \cong C_6 \times C_3$ of order $18$ ($\min L = 1$, $16$ ties, verified in \texttt{verify/replay\_witnesses.py}), so $p_4 \ge 18$.
+At $k = 4$ ($n = 6$), every coordinate has order at most $16$, so the group is non-Case-1 and achieves minimum $16/16$ ($54$ boundary points).
+Similarly, at $k = 3$ ($n = 5$), the rows $(0,1,1,2,4)/8$ and $(1,0,4,2,1)/8$ generate an ordinary subgroup of order $64$ with minimum $8/8$ ($34$ boundary points), proving $p_5 \ge 64$ and strictly exceeding the Case-1 maximum $48$; together with the exhaustive five-dimensional enumeration below, $p_5 = 64$ (Case-1 ord/free $48/41$, non-Case-1 cyclic $42/$none, noncyclic $324$ ordinary classes max $64$ and $2$ free classes max $8$; odd Case-1 $41/41$, odd noncyclic $27/$none).
+
+\begin{table}[ht]
+\centering
+\caption{The seven ordinary equivalence classes of order $256$ in $\T^6$. Ball count is the number of elements (including $0$) whose six folded numerators over $16$ have sum of squares at most $116$, a signed-permutation invariant separating all seven classes.}\label{tab:six-256}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rllrr@{}}
+\toprule
+Class & Type & Row generators (over $16$) & Ball & Ties \\
+\midrule
+$1$ & $8{\times}8{\times}2{\times}2$ & $(0,0,2,6,2,10),\,(2,2,0,8,2,2),\,(0,0,0,0,8,8),\,(0,8,0,8,0,8)$ & $133$ & $63$ \\
+$2$ & $8{\times}8{\times}4$ & $(0,0,2,6,2,10),\,(2,2,0,8,2,2),\,(0,8,0,8,4,12)$ & $141$ & $63$ \\
+$3$ & $8{\times}8{\times}2{\times}2$ & $(0,2,2,2,4,6),\,(2,0,4,2,10,2),\,(0,0,0,8,0,8),\,(0,0,8,0,8,8)$ & $61$ & $63$ \\
+$4$ & $16{\times}8{\times}2$ & $(1,0,11,3,8,9),\,(0,2,8,2,14,14),\,(0,0,0,8,0,8)$ & $117$ & $47$ \\
+$5$ & $16{\times}8{\times}2$ & $(1,0,11,7,8,5),\,(0,2,8,6,14,10),\,(0,0,0,8,0,8)$ & $125$ & $47$ \\
+$6$ & $16{\times}16$ & $(0,4,6,3,13,8),\,(1,2,2,3,5,7)$ & $109$ & $54$ \\
+$7$ & $16{\times}16$ & $(0,4,3,13,10,8),\,(1,2,3,5,6,7)$ & $93$ & $54$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Exhaustive enumeration algorithm and coverage proof ($n = 5, 6$)}
+
+Every finite admissible subgroup $G \le \T^n$ satisfies $|G| \le n!$ (so $|G| \le 120$ for $n = 5$ and $|G| \le 720$ for $n = 6$), and any subgroup supported in $h$ coordinates has order at most $h!$.
+We establish the upper bounds and class counts of Theorem~\ref{thm:dim6} (and $p_5 = 64$) via three exhaustive C++20 programs (\texttt{case1.cpp}, \texttt{cyclic.cpp}, and \texttt{extension.cpp}, all exiting with status $0$ and zero time-cap aborts) cross-checked by an independent invariant-factor enumeration. Logically, step~(1) below first eliminates all faithful cyclic classes with $211 \le m \le 720$ in $n = 6$, ensuring that the cyclic parent list of step~(2) covers every cyclic order $N \le 360$ needed for noncyclic extensions in step~(3):
+\begin{enumerate}
+\item \emph{Direct faithful-coordinate sweep for $121 \le m \le 720$ in $n = 6$ (\texttt{case1.cpp}):} Since $m > 5!$, no coordinate vanishes, and any subgroup vanishing on one or two coordinates has order at most $120$ or $24$. Normalizing as $(1, a, b, c, d, e)/m$ with $a$ the least folded unit-denominator ratio, let $W$ be the folded sum of the first four coordinates at multiplier $k \le \lfloor m/2 \rfloor$, and $v, w$ the last two. Then $v + w \ge m - W$, while at multiplier $2k$ ($2k \ne m$) both the first four and the last two weights sum to at most $2W$, forcing the exact fourth-coordinate filter $4W \ge m$ (with $2k = m$ handled separately) and fifth-coordinate filter $v \ge m - \lfloor m/2 \rfloor - W$. This direct run over all $600$ indices $121 \le m \le 720$ confirms all $23{,}543$ faithful representatives in $[121, 210]$ ($2{,}480$ free) and rules out every faithful class with $211 \le m \le 720$.
+\item \emph{Cyclic groups (\texttt{cyclic.cpp}):} For each index $m \le n!$ with least prime divisor $p$ and $N = m/p$, each prime $q \mid m$ yields an order-$q$ point vanishing on at most $n - h(q)$ coordinates, where $h(q)$ is minimal with $q \le h(q)!$. A non-Case-1 cyclic group requires the union of these zero sets to cover all $n$ coordinates. For $n = 5$ we retain all $m \le 120$; for $n = 6$ we retain every $m \le 210$, every $m \in (210, 720]$ passing the non-Case-1 zero-set cover (complete by step~(1) since no faithful class exists above $210$), and all divisors $N$ needed for noncyclic extensions below. For prime $m$, we place zeros last, scale one nonzero coordinate to $1$, and require the second nonzero coordinate to attain the least folded ratio among ordered nonzero pairs. For composite $m$, the index-$p$ subgroup of order $N$ appears inductively; since $(\Z/m\Z)^\times \to (\Z/N\Z)^\times$ is surjective, every generator lifts a stored generator $a$ to $a + Nb \pmod m$, normalized by scaling when $p \nmid N$ or multiplying by $1 + tN$ ($N^2 \equiv 0 \pmod m$) when $p \mid N$. Canonical keys minimize the sorted folded generator over unit multiples attaining the minimal $\gcd(a_i, m)$. For $n = 6$, this produces $8{,}798$ non-faithful ordinary classes (max $198$; $94$ free, max $150$) and $410{,}366$ faithful classes through $210$ ($108{,}986$ free, max $194$).
+\item \emph{Noncyclic groups by prime index (\texttt{extension.cpp}):} Every noncyclic $G$ of order $m$ with least prime divisor $p$ has an index-$p$ subgroup $K$ of order $N = m/p$. If $G$ admits a cyclic index-$p$ subgroup, then $p^2 \mid m$ and the $p$-primary part is $C_{p^{v_p(N)}} \times C_p$, so $G = K + \langle y \rangle$ for an order-$p$ element $y \notin K$. When $p \parallel N$, choosing any coordinate $i$ in the support of $G[p]$ and taking $K[p]$ to be the kernel in $G[p]$ of the $i$-th coordinate functional produces a cyclic index-$p$ subgroup $K$ whose $p$-torsion vanishes at $i$, so every $y \notin K$ is nonzero at $i$ and can be scaled to $1$ there after clearing a pivot of $K[p]$; the program loops over all stored cyclic parents $K$ and all coordinates $i$ vanishing on $K[p]$ (and over standard first-nonzero normalization when $p^2 \mid N$). If $G$ has no cyclic index-$p$ subgroup, then $K$ is noncyclic, appears inductively, and $G = K + \langle y \rangle$ with $py = a \in K$; changing $y$ by $K$ and scaling by units prime to $p$ allows restricting $a$ to $0$ and one representative per line of $K/pK$, and for each chosen $a$ (with numerator vector $A$ over denominator $N$), testing all lifts $y = (A + Nb)/m$ ($b \in \{0, \dots, p-1\}^n$, normalized on the first nonzero entry when $a = 0$) covers every extension without assuming splitting. Admissibility is tested over the new cosets $ty + K$ ($1 \le t \le \lfloor p/2 \rfloor$). For canonicalization, we select all nonzero points $x \in G$ minimizing the order of the signed-permutation stabilizer of $x$ (breaking ties by the lexicographically least folded sorted row), and take the lexicographically least sorted element list of $\sigma(G)$ over all signed permutations $\sigma$ mapping a minimizing point to its sorted folded row; because signed permutations act by isometries, equivalent groups have identical minimizing-point sets and identical canonical keys, while inequivalent groups can never merge because every key is the sorted element list of an actual isometric image of $G$. For $n = 6$, this yields $126{,}860$ ordinary classes (max $256$, seven classes independently separated by the Table~\ref{tab:six-256} ball-count invariant) and $4{,}110$ free classes (max $160$, unique).
+\item \emph{Independent cross-check:} A second invariant-factor implementation generating cyclic rows and direct factors from the exponent reproduced all four noncyclic and cyclic tables in dimensions five ($324$ noncyclic ordinary classes max $64$; $2$ free max $8$) and six ($126{,}860$ noncyclic ordinary, $4{,}110$ free) byte-for-byte after verification by the shared group-reconstructing comparator \texttt{compare.cpp} (digests recorded in \texttt{verify/replay\_summary.md}).
+\end{enumerate}
+
+All seven order-$256$ classes (with their Table~\ref{tab:six-256} ball counts and tie counts), the order-$160$ free non-Case-1 class, the order-$194$ free witness, the $p_5 = 64$ witness, and the $n = 4$ order-$18$ witness are directly verified over every nonzero element in \texttt{verify/replay\_witnesses.py}.
+In the odd-order slices of dimension six, the exact maxima are $p_6^{\mathrm{odd}}(\mathrm{ord}) = 195$ (Case-1; noncyclic max $189$) and $p_6^{\mathrm{odd}}(\mathrm{free}) = 181$ (Case-1; noncyclic max $135$).
+In dimension five, $p_5^{\mathrm{odd}}(\mathrm{ord}) = p_5^{\mathrm{odd}}(\mathrm{free}) = 41$.
+In dimension four, exhaustive odd search gives $p_4^{\mathrm{odd}}(\mathrm{ord}) = 9$ and $p_4^{\mathrm{odd}}(\mathrm{free}) = 5$.
+
+\section{Structural Theorems for Dimension Seven}\label{sec:structure}
+
+For a finite subgroup $G \le \T^7$ of order $N$, set $r = \dim_{\F_2} G[2]$ and write $G[2] = C/2$ for a binary linear code $C \le \F_2^7$ of dimension $r$.
+Admissibility forbids weight-$1$ words in $C$ (so $r \le 6$ in ordinary mode), and free admissibility forbids weight-$2$ words as well (so $r \le 4$ in free mode by the disjoint radius-$1$ Hamming balls $16 \cdot 8 = 128 = 2^7$, uniquely yielding the $[7,4,3]$ Hamming code of size $16$ at $r = 4$).
+Decompose $G = A \oplus D$ where $A$ has odd order $d$ and $D$ is the $2$-primary part of order $2^{r+h}$ ($h \ge 0$), so $N = 2^r m$ with $m = d 2^h$.
+
+\subsection{Invariant-factor projections and prime-index inheritance}
+
+\begin{lemma}[Invariant-factor tail projection]\label{lem:tail-proj}
+Write $G = \prod_{j=1}^k C_{d_j}$ with $d_{j+1} \mid d_j$ and $d_k > 1$.
+For any coordinate projection $\pi : G \to \T^t$ ($1 \le t \le 6$) with kernel $K$, the subgroup $K$ contains an isomorphic copy of $\prod_{j=t+1}^k C_{d_j}$, which embeds in $\T^{7-t}$ preserving ordinary (resp.\ free) admissibility.
+\end{lemma}
+
+\begin{proof}
+Fix a prime $p$ and height $j \ge 1$.
+Put $A_j = G_p[p^j]$, $A_{j-1} = G_p[p^{j-1}]$, and $B = \pi(A_j)$.
+Since $pB = \pi(pA_j) \subseteq \pi(A_{j-1})$, the quotient $B/\pi(A_{j-1})$ is a quotient of $B/pB$, whose $\F_p$-dimension equals $\dim_{\F_p} B[p] \le t$ because $B$ embeds in $\T^t$.
+The homomorphism $A_j \to B/\pi(A_{j-1})$ has kernel $A_{j-1} + (A_j \cap K)$, so
+\[
+  \dim_{\F_p}(p^{j-1} A_j) - \dim_{\F_p}\bigl(p^{j-1}(A_j \cap K)\bigr)
+  = \dim_{\F_p}\bigl(A_j / (A_{j-1} + (A_j \cap K))\bigr) \le t.
+\]
+Hence at each height $j$, the number of $p$-primary cyclic factors of $K$ of order at least $p^j$ is at least that of $G$ minus $t$.
+Matching sorted prime-power factors componentwise and taking the direct product yields the stated subgroup of $K$.
+\end{proof}
+
+For each coordinate $i$, the kernel of projection onto the $i$-th coordinate embeds in $\T^6$, so each coordinate has order $e_i \ge \lceil N/u \rceil$, where $u$ is the six-dimensional maximum for the same mode and parity (specifically, $u = p_6 = 256$ or $p_6^* = 194$ when $N$ is even, and $u = p_6^{\mathrm{odd}} = 195$ or $181$ when $N$ is odd).
+
+\begin{proposition}[Composite odd parent inheritance]\label{thm:composite-inherit}
+Let $G = A \oplus D \le \T^7$ be ordinary (resp.\ free) admissible with $G[2] = C/2$ ($\dim_{\F_2} C = r$) and $|A| = d$ odd.
+For any prime divisor $q \mid d$, $A$ contains an index-$q$ subgroup $A_0$ of order $d/q$, and $A_0 \oplus C/2$ is ordinary (resp.\ free) admissible with binary torsion exactly $C/2$.
+\end{proposition}
+
+\begin{proof}
+Decompose $A$ into cyclic primary summands; one summand has order divisible by $q$ and contains a unique index-$q$ subgroup.
+Replacing that summand gives $A_0 \le A$ with $[A : A_0] = q$.
+Admissibility passes to subgroups, and $(A_0 \oplus C/2)[2] = C/2$ since $d/q$ is odd.
+\end{proof}
+
+\subsection{General $r$-pivot triangular dyadic extension}
+
+\begin{theorem}[$r$-pivot triangular dyadic extension]\label{thm:rpivot}
+Let $1 \le r \le 6$, fix an odd admissible subgroup $A \le \T^7$ of order $d$, and fix a binary $r$-space $C \le \F_2^7$ such that $A \oplus C/2$ is ordinary (resp.\ free) admissible.
+Applying a coordinate permutation to both $A$ and $C$, place $C$ in reduced row echelon form with pivot coordinates $0, \dots, r-1$.
+Let $B^0 \subset \R^7$ be the preimage of $C/2$, with basis $(b_0^0, \dots, b_{r-1}^0, e_r, \dots, e_6)$ where $b_\ell^0$ is half the $\ell$-th reduced row of $C$.
+Then every finite $2$-primary overgroup $D \le \T^7$ with $D[2] = C/2$ such that $A \oplus D$ is ordinary (resp.\ free) admissible is reached from $B^0$ by a chain of ordinary (resp.\ free) admissible index-$2$ extensions $B^0 \subset B^{(1)} \subset \dots \subset B^{(h)} = B$ such that:
+\begin{enumerate}
+\item[(i)] Projection onto coordinates $0, \dots, r-1$ is injective on $D$, and $B$ admits an upper-triangular basis $(b_0, \dots, b_6)$ with diagonal $s_i 2^{-a_i}$ ($s_i = 1/2$ for $i < r$, $s_i = 1$ for $i \ge r$), $a_j = 0$ and $b_j = e_j$ for $j \ge r$, and $[D : C/2] = 2^{\sum_{i=0}^{r-1} a_i}$.
+\item[(ii)] Each step chooses a nonzero parity vector $z \in \F_2^7$ with least nonzero index $i < r$ and forms $y = \frac{1}{2}\sum_{j=i}^6 z_j b_j$, replacing $b_i$ by $y$; the resulting $2$-primary overgroup $D_{\mathrm{new}} = \langle D, y \rangle \le \T^7$ automatically satisfies $D_{\mathrm{new}}[2] = C/2$.
+The sequence of chosen pivot indices $i$ is nonincreasing.
+\item[(iii)] At each step with $H_{\mathrm{cur}} = A + D$, the new coset $y + H_{\mathrm{cur}}$ satisfies $L(y - w) \ge 1$ (resp.\ $> 1$) for all $w \in H_{\mathrm{cur}}$ if and only if it holds on the half $\{w \in H_{\mathrm{cur}} : \varepsilon_i(w) = 0\}$, where $\varepsilon_i(u + d') \in \F_2$ ($u \in A$, $d' \in D$) is the residue of $d'_i / (s_i 2^{-a_i}) \pmod 2$.
+\end{enumerate}
+Consequently, the branching count at a node with last pivot $i_{\mathrm{last}}$ is $\sum_{i=0}^{i_{\mathrm{last}}} 2^{6-i}$: at most $64$ for $r = 1$; $96$ then $64$ for $r = 2$; and $112, 96, 64$ for $r = 3$.
+\end{theorem}
+
+\begin{proof}
+(i) Any nontrivial kernel of projection onto $\{0,\dots,r-1\}$ in $D$ is a finite $2$-group and hence contains a nonzero element of $D[2] = C/2$ vanishing on all pivots, impossible in reduced row echelon form.
+Putting $B_i = \{v \in B : v_0 = \dots = v_{i-1} = 0\}$, the $i$-th projection of $B_i$ is $s_i 2^{-a_i}\Z$ for a unique integer $a_i \ge 0$ (since $[B:B^0]$ is a power of $2$ and $B_i^0$ projects to $s_i\Z$).
+If $a_i > 0$ for some $i \ge r$, then $B_i$ yields a nonzero element of $D$ in the pivot kernel, contradicting (i).
+Lifting each $s_i 2^{-a_i}$ produces the stated basis.
+
+(ii) Suppose $B \supsetneq B^0$, and let $i \in \{0,\dots,r-1\}$ be the \emph{least} index with $a_i > 0$.
+Because $a_0 = \dots = a_{i-1} = 0$, the reduced echelon rows $b_0^0, \dots, b_{i-1}^0 \in B^0 \subset B$ satisfy $(b_\ell^0)_j = \delta_{\ell j}/2$ for $0 \le j < r$, and in particular $(b_\ell^0)_i = 0$.
+Subtracting integer multiples of $b_0^0, \dots, b_{i-1}^0$ puts any $v \in B$ into $B_i$ without altering $v_i$, so the entire $i$-th projection of $B$ equals $s_i 2^{-a_i}\Z$.
+Define the index-$2$ sublattice $B' = \{v \in B : v_i \in s_i 2^{-(a_i-1)}\Z\}$.
+Then $B^0 \subset B'$ (as $s_i \in s_i 2^{-(a_i-1)}\Z$ and $(b_\ell^0)_i = 0$ for $\ell < i$), $a'_j = a_j$ for $j > i$, $a'_0 = \dots = a'_{i-1} = 0$, and $a'_i = a_i - 1$.
+Repeating descent yields nondecreasing descent indices, hence nonincreasing forward indices; conversely, every index-$2$ overgroup $B$ of $B'$ with $a_\ell(B) = 0$ for all $\ell < i$ whose $i$-th projection halves is generated over $B'$ by a unique vector $y = \frac{1}{2}\sum_{j=i}^6 z_j b'_j$ with $z_\ell = 0$ for $\ell < i$, $z_i = 1$, and $z_j \in \{0, 1\}$ (since any $z_\ell = 1$ with $\ell < i$ would halve the $\ell$-th projection), so the forward branching covers every valid $B$.
+Maintaining the tree invariant that $b_\ell = b_\ell^0$ and $a_\ell = 0$ for all $\ell < i_{\mathrm{last}}$ (initialized to $i_{\mathrm{last}} = r - 1$ at $B^0$), each forward step with least nonzero index $i \le i_{\mathrm{last}}$ forms $y = \frac{1}{2}\sum_{j=i}^6 z_j b_j$ ($z_i = 1$, $i < r$): we have $2y = b_i + \sum_{j>i} z_j b_j \in B$, preserving upper triangularity and the tree invariant; moreover coordinate $i$ of every element of $B$ lies in $s_i 2^{-a_i}\Z$ (as $(b_\ell^0)_i = 0$ for $\ell < i$), so $y_i - d'_i \in s_i 2^{-(a_i+1)} + s_i 2^{-a_i}\Z$ cannot lie in $\frac{1}{2}\Z$ since $s_i 2^{-(a_i+1)} \le 1/4$, forcing $D_{\mathrm{new}}[2] = C/2$ automatically.
+Reducing nonpivot entries of $y$ modulo $1$ modifies $y$ only by integer combinations of $e_r, \dots, e_6$.
+
+(iii) Under the same tree invariant ($a_\ell = 0$ and $b_\ell = b_\ell^0$ for all $\ell < i$), every $d' \in D$ has $d'_i \in s_i 2^{-a_i}\Z$, and since $1/(s_i 2^{-a_i}) = 2^{a_i+1}$ is even, $\varepsilon_i$ is well defined on $H_{\mathrm{cur}} = A \oplus D$.
+By upper triangularity, $(2y)_i = (b_i)_i = s_i 2^{-a_i}$ and $2y \in D$, so $\varepsilon_i(2y) = 1$.
+Thus the involution $w \mapsto 2y - w$ on $H_{\mathrm{cur}}$ swaps the two parity classes of $\varepsilon_i$ while preserving $L(y - w) = L(w - y) = L((2y - w) - y)$.
+\end{proof}
+
+\subsection{Prefix, coordinate-split, and hyperplane-slice theorems}
+
+For an odd prime $p$, set $H_p = (p-1)/2$, let $a = (a_0, \dots, a_6) \in (\Z/p\Z)^7 \setminus \{0\}$ be nonzero, and for every residue $t \in \Z/p\Z$ set $x_i(t) = w_p(t a_i) \in [0, H_p]$.
+For $c \in C$ set $\ell_{c,i}(u) = u$ if $c_i = 0$ and $p/2 - u$ if $c_i = 1$, $W_s^c(t) = \sum_{i=0}^{s-1} \ell_{c,i}(x_i(t))$, and $W_s(t) = S_s(t) = W_s^0(t)$.
+
+\begin{proposition}[Five-prefix and rank-$1$ split bounds for prime-order cyclic parts]\label{prop:prefix}
+Suppose $G = A \oplus C/2$ with $A = \langle a/p \rangle$ ($p$ odd prime, $a \neq 0$) is ordinary (resp.\ free) admissible.
+Every admissibility consequence below applies to nonzero multiples $k \in \{1, \dots, H_p\}$ ($k$ even or odd; as $p$ is odd, $ka/p \notin \{0, \mathbf{1}/2\}$).
+(In parts \textup{(b)} and \textup{(c)} below we permute coordinates so the codeword support lies on the last coordinates, rather than the pivot-first convention of Theorem~\ref{thm:rpivot}.)
+\begin{enumerate}
+\item[(a)] \emph{Five-prefix doubling bound.} For every $c \in C$ and $k \in \{1,\dots,H_p\}$,
+\[
+  W_5(2k) + 2W_5^c(k) \ge p \qquad\text{and}\qquad 4W_5^c(k) \ge p + 1,
+\]
+and in free mode $2W_5(2k) + 4W_5^c(k) \ge 2p + 4$ (or $\ge 2p + 6$ when $\operatorname{wt}(c)$ is even) and $4W_5^c(k) \ge p + 3$.
+\item[(b)] \emph{Weight-$2$ exact form.} For all $u, v \in \T$, $\min(\|u\| + \|v\|, \|u + 1/2\| + \|v + 1/2\|) = \max(\|u + v\|, \|u - v\|)$.
+Thus for $c = (0,0,0,0,0,1,1)$ (ordinary only) and $k \in \{1,\dots,H_p\}$, admissibility on $\{ka/p, ka/p + c/2\}$ is equivalent to $S_5(k) + \max(w_p(k(a_5 + a_6)), w_p(k(a_5 - a_6))) \ge p$, forcing $S_5(k) \ge (p + 1)/2$.
+\item[(c)] \emph{Weight-$3$ exact form.} For $c = (0,0,0,0,1,1,1)$, $k \in \{1,\dots,H_p\}$, and $T_3(k) = x_4(k) + x_5(k) + x_6(k)$, admissibility forces $p + \delta - S_4(k) \le T_3(k) \le S_4(k) + (p - \delta)/2$ ($\delta = 0$ ordinary, $\delta = 1$ free), which requires $4S_4(k) \ge p + 1$ (ordinary) or $4S_4(k) \ge p + 3$ (free).
+\item[(d)] \emph{Weight-$7$ mirror bound.} When $\mathbf{1} \in C$, $L(x + \mathbf{1}/2) = 7/2 - L(x)$ holds on $\T^7$, so admissibility forces $1 \le L(x) \le 5/2$ (strict in free mode) on $G \setminus \{0, \mathbf{1}/2\}$, hence $p/4 \le S_5(k) \le 9p/4$ and $p/2 \le S_6(k) \le 5p/2$ for all $k \in \{1,\dots,H_p\}$ (with the lower bounds coming from ordinary admissibility and the upper bounds from the mirror).
+\item[(e)] \emph{Two-sided $s = 5$ filter.} Any completing pair $(a_5, a_6)$ satisfies, for all $k \in \{1,\dots,H_p\}$, $x_5(k), x_6(k) \ge (p+1)/2 - S_5(k)$ (ordinary) or $(p+3)/2 - S_5(k)$ (free), and when $\mathbf{1} \in C$ also $x_5(k), x_6(k) \le (5p - 1)/2 - S_5(k)$ (both ordinary and free, by integrality since $p$ is odd; nontrivial whenever $S_5(k) > 2p$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $w_p(2t) \le 2w_p(t)$ and $w_p(2t) \le p - 2w_p(t)$, both choices $c_i \in \{0, 1\}$ satisfy $w_p(2k a_i) \le p - 2\ell_{c,i}(x_i(k))$ and $w_p(2k a_i) \le 2\ell_{c,i}(x_i(k))$.
+As $p$ is odd, $2ka/p \in G \setminus \{0\}$ and $ka/p + c/2 \in G \setminus \{0\}$.
+Summing the first inequality over $i \in \{5, 6\}$ gives $x_5(2k) + x_6(2k) \le 2p - 2(\ell_{c,5}(x_5) + \ell_{c,6}(x_6)) = 2p - 2W_7^c(k) + 2W_5^c(k)$.
+In ordinary mode $2W_7^c(k) \ge 2p$, so adding $W_5(2k)$ gives $W_5(2k) + 2W_5^c(k) \ge p$.
+In free mode, $2W_7^c(k)$ is an integer strictly exceeding $2p$ with the parity of $\operatorname{wt}(c)$ (since $p$ is odd), so $2W_7^c(k) \ge 2p + 1$ for odd $\operatorname{wt}(c)$ and $2W_7^c(k) \ge 2p + 2$ for even $\operatorname{wt}(c)$; combining $2(x_5(2k) + x_6(2k)) \le 4W_5^c(k) - 2$ (resp.\ $- 4$) with $2W_5(2k) + 2(x_5(2k) + x_6(2k)) \ge 2p + 2$ yields $2W_5(2k) + 4W_5^c(k) \ge 2p + 4$ (resp.\ $2p + 6$).
+Summing the second inequality over $i \in \{0,\dots,4\}$ gives $W_5(2k) \le 2W_5^c(k)$, so $4W_5^c(k) \ge p$ (ordinary, sharpening to $p + 1$ since $4W_5^c(k) \in 2\Z$) and $8W_5^c(k) \ge 2p + 4$ (free), hence $4W_5^c(k) \ge p + 2$, sharpening to $p + 3$ by evenness of $4W_5^c(k)$.
+
+(b) By sign and shift symmetry, put $u_0 = \|u\|, v_0 = \|v\| \in [0, 1/2]$ with $u_0 \ge v_0$.
+Then $\{\|u+v\|, \|u-v\|\} = \{u_0 - v_0, \min(u_0 + v_0, 1 - u_0 - v_0)\}$.
+Since $u_0 \le 1/2$ implies $u_0 - v_0 \le 1 - u_0 - v_0$ and $v_0 \ge 0$ implies $u_0 - v_0 \le u_0 + v_0$, the maximum equals $\min(u_0 + v_0, 1 - u_0 - v_0)$.
+Choosing the smaller of $x_5 + x_6$ and $p - (x_5 + x_6)$ forces $S_5(k) \ge p/2$, hence $(p+1)/2$ as $p$ is odd.
+
+(c) In integer units $2T_3$ and $2S_4$ are even while $p$ is odd.
+For $\delta = 1$, $2T_3 \ge 2p + 1 - 2S_4$ sharpens to $2T_3 \ge 2p + 2 - 2S_4$, and comparing with $2T_3 \le 2S_4 + p - 1$ gives $4S_4 \ge p + 3$.
+For $\delta = 0$, $p - S_4 \le S_4 + p/2$ gives $4S_4 \ge p$, hence $p + 1$.
+
+(d) Applying (a) to $c = 0$ and $c = \mathbf{1}$ (where $W_5^{\mathbf{1}}(k) = 5p/2 - S_5(k)$) gives $p/4 \le S_5(k) \le 9p/4$. For $S_6(k)$, $L(ka/p) \ge 1$ with $x_6(k) \le H_p < p/2$ gives $S_6(k) \ge p - H_p > p/2$, while $L(ka/p) \le 5/2$ with $x_6(k) \ge 0$ gives $S_6(k) \le 5p/2$.
+(e) Immediate from $x_5 + x_6 \ge p - S_5$ (ordinary) or $p + 1 - S_5$ (free) with $x_6 \le (p-1)/2$, and from $x_5 + x_6 \le \lfloor 5p/2 \rfloor - S_5 = (5p-1)/2 - S_5$ (both modes, as $p$ is odd and $x_5 + x_6 \in \Z$) with $x_6 \ge 0$.
+\end{proof}
+
+\begin{theorem}[Hyperplane-slice packing bound]\label{thm:slice-pack}
+If a finite ordinary admissible subgroup $G \le \T^7$ satisfies $k \cdot x \in \Z$ for all $x \in G$, for a primitive nonzero vector $k = (k_1,\dots,k_7) \in \Z^7$, then
+\begin{equation}\label{eq:slice-pack}
+  |G| \;\le\; \frac{6!}{\displaystyle\frac{1}{\pi}\int_{-\infty}^{\infty}\prod_{i=1}^{7}\frac{1}{1 + k_i^2 t^2}\,dt}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Extend $k$ as the last row of a unimodular matrix $U \in \mathrm{GL}_7(\Z)$, and let $B \in \Z^{7\times 6}$ consist of the first $6$ columns of $U^{-1}$.
+Then $y \mapsto By \pmod{\Z^7}$ identifies $\T^6$ with $H_k = \{x \in \T^7 : k \cdot x \in \Z\}$.
+The open symmetric convex body $K = \{y \in \R^6 : \|By\|_1 < 1/2\}$ injects into $\T^6$ and has pairwise disjoint $G$-translates, so $|G| \le 1/\operatorname{vol}_6(K)$.
+By homogeneity, $\int_{\R^6} e^{-\|By\|_1}\,dy = 6!\,2^6\operatorname{vol}_6(K)$.
+Writing $u_7$ for the last column of $U^{-1}$ and applying Fourier inversion at $s = 0$ to $g(s) = \int_{\R^6} e^{-\|By + s u_7\|_1}\,dy$ (valid because $|\det U^{-1}| = 1$, $\int_{\R} e^{-|x| + itx}\,dx = 2/(1 + t^2)$, and $\widehat{g}(t) = 2^7 \prod_{i=1}^7 (1 + k_i^2 t^2)^{-1} \in L^1(\R)$ since $k \neq 0$) yields
+\[
+  \int_{\R^6} e^{-\|By\|_1}\,dy = \frac{2^6}{\pi}\int_{-\infty}^{\infty}\prod_{i=1}^{7}\frac{1}{1 + k_i^2 t^2}\,dt.
+\]
+Canceling $2^6$ gives \eqref{eq:slice-pack}.
+\end{proof}
+
+Exact residue computation yields $720$ for $(1,0,\dots,0)$, $1440$ for $(1,1,0,\dots,0)$, $1920$ for $(1,1,1,0,\dots,0)$, $2160$ for $(2,1,0,\dots,0)$, $2304$ for $(1,1,1,1,0,\dots,0)$, $2592$ for $(2,1,1,0,\dots,0)$, $18432/7 \approx 2633.1$ for $(1,1,1,1,1,0,\dots,0)$, and $2880$ for $(3,1,0,\dots,0)$.
+
+\subsection{Elementary $p$-group exclusions and common pivot pairs}
+
+\begin{lemma}[Elementary obstructions and composite square pivots]\label{lem:elem}
+The following hold:
+\begin{enumerate}
+\item[(a)] $(\Z/3\Z)^5$ does not embed ordinarily in $\T^7$, because the ternary Hamming bound fails: $3^5(1+14) = 3645 > 2187 = 3^7$.
+\item[(b)] $(\Z/3\Z)^4$ does not embed freely in $\T^7$, because the ternary Griesmer bound fails: $4 + 2 + 1 + 1 = 8 > 7$.
+\item[(c)] If $d$ is an odd composite with exactly two distinct prime factors $p, q$, then every ordinary admissible subgroup $G \cong (\Z/d\Z)^2 \le \T^7$ possesses two coordinates that are simultaneously independent modulo $p$ and modulo $q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (c), let $S_p, S_q \subseteq \{1,\dots,7\}$ be the column supports of $G[p]$ and $G[q]$, and put $T = S_p \cap S_q$.
+Suppose no pair of columns is independent modulo both primes.
+If $T$ spans rank $2$ in both systems, pick $u, v \in T$ independent mod $p$; they are proportional mod $q$, and picking $w \in T$ independent of $u$ mod $q$ gives either $(u, w)$ or $(v, w)$ independent modulo both primes, a contradiction.
+Thus $T$ has rank at most $1$ in one system, say mod $p$.
+A nonzero functional annihilating $T$ mod $p$ yields a nonzero word in $G[p]$ supported in $S_p \setminus S_q$, disjoint from $S_q$.
+A nonzero word requires at least $3$ positions for $p = 3$ and at least $4$ for $p \ge 5$ (averaging over nonzero multiples on $3$ positions gives at most $3(p+1)/4 < p$); a rank-$2$ code requires at least $4$ positions for $q = 3$ ($3! < 9$) and at least $5$ for $q \ge 5$ ($4! < 25$).
+In every case the disjoint supports require at least $8 > 7$ positions, a contradiction.
+\end{proof}
+
+\section{Fourier Upper Bounds and Finite-Torus Certificates}\label{sec:fourier}
+
+On $\T$, direct integration gives $\widehat{\|\cdot\|}(0) = 1/4$, $\widehat{\|\cdot\|}(k) = -1/(\pi^2 k^2)$ for odd $k$, and $0$ for nonzero even $k$.
+Absolute summability permits Poisson summation on any finite subgroup $G \le \T^n$ of order $N$.
+
+\begin{theorem}[Generalized doubling, slice, and finite-torus tests]\label{thm:fourier}
+Let $G \le \T^7$ have order $N$ and satisfy $L(x) \ge d = 1 + \epsilon$ ($\epsilon \ge 0$) on $G \setminus \{0\}$.
+\begin{enumerate}
+\item[(a)] \emph{Variable-multiplier doubling test.} For nonnegative trigonometric polynomials $U, V, H$ on $\T^7$, set
+\[
+  f(x) = (d - L(x))U(x) - V(x) + (d - L(2x))H(x),
+\]
+requiring $H(x) = 0$ for every nonzero $x \in G[2]$ with $L(x) \ge d$ (vacuous when $N$ is odd).
+If $\widehat{f}(w) \ge 0$ for all $w \in \Z^7$ and $\widehat{f}(0) > 0$, then
+\[
+  N\widehat{f}(0) \le N\sum_{w \in G^\perp} \widehat{f}(w) = \sum_{x \in G} f(x) \le f(0) + \sum_{0 \neq x \in G[2]} f(x) \le f(0).
+\]
+If $U, V, H$ are invariant under all signed coordinate permutations and $U_0 \ge 1$ is a fixed integer coprime to $N$ ($\gcd(N, U_0) = 1$), nonnegativity is required only after summing over each disjoint bucket $P_\gamma = \{w \in \mathcal{W} : w/h(w) = \gamma\}$ inside the sorted nonnegative-orthant box $\mathcal{W} = \{0 \le w_1 \le \dots \le w_7 \le B_0\}$, where $h(0) = 1$ and $h(w) = \max\{j \in \{1,2,3,4,5\} : j \mid U_0 \text{ and } j \mid w_i \text{ for all } i\}$ for $w \neq 0$ (for $U_0 = 4$, $h(w) \in \{1,2,4\}$).
+If $\mathbf{1}/2 \in G[2]$, frequencies with an odd number of odd entries may be omitted.
+\item[(b)] \emph{Dual-ray budgets.} For any collection $R$ of primitive annihilators $v \in G^\perp \setminus \{0\}$ distinct up to global sign, and any finite truncation $B_0$,
+\[
+  N\Bigl(1 + \sum_{v \in R} c(v)\Bigr) \le \frac{f(0)}{\widehat{f}(0)},
+  \qquad c(v) = \frac{2\sum_{k=1}^{\lfloor B_0/\|v\|_\infty\rfloor}\widehat{f}(kv)}{\widehat{f}(0)}.
+\]
+\item[(c)] \emph{Finite-torus Delsarte test.} Let $G \le (\Z/M\Z)^7$ be an ordinarily admissible subgroup (so every $x \in G \setminus \{0\}$ is \emph{group-admissible}, meaning $L(tx) \ge 1$ for all $t \in \{1,\dots,M-1\}$ with $tx \neq 0$).
+For nonnegative orbit weights $c_w \ge 0$ with $c_0 > 0$, set $f(x) = \sum_w c_w \sum_{w' \in \mathrm{orb}(w)} \cos(2\pi w' \cdot x/M)$.
+If $f(x) \le 0$ on all nonzero group-admissible $x$ (pointwise), or if the average of $f$ over every $(\Z/M\Z)^\times$-orbit of nonzero group-admissible points is nonpositive (unit-averaged), then $|G| \le \lfloor f(0)/c_0 \rfloor$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In (a), for $x \in G \setminus \{0\}$, either $2x \neq 0$ (so $L(2x) \ge d$) or $x \in G[2]$ (so $H(x) = 0$); in either case $f(x) \le 0$.
+Summing over $G$ and applying character orthogonality gives the bound, and keeping the explicit nonpositive terms $f(x)$ for $0 \neq x \in G[2]$ sharpens it further.
+If $\gcd(N, U_0) = 1$, membership in $G^\perp$ is invariant under scaling by divisors of $U_0$; if $\mathbf{1}/2 \in G[2]$, every $w \in G^\perp$ has even coordinate sum modulo $2$.
+In (b), the rays $\{\pm k v : k \ge 1\}$ are pairwise disjoint and all remaining Fourier terms (or bucket sums in bucket mode) are nonnegative.
+In (c), pairing $w$ with $-w$ yields real cosines and $\sum_{x\in G} f(x) = |G|\sum_w c_w\,|\mathrm{orb}(w) \cap G^\perp| \ge |G|c_0$; closure of $G$ under $(\Z/M\Z)^\times$ and the orbit-stabilizer theorem make unit-averaging exact.
+\end{proof}
+
+Each continuous certificate below is verified purely in exact integer arithmetic and rational intervals for $\pi^{-2}$ (via Machin's identity $\pi = 16\arctan(1/5) - 4\arctan(1/239)$ and alternating series remainders).
+For the unbounded frequency tails, all multiplier polynomials $U, V, H$ have Fourier supports contained strictly in the finite box $[-B_0, B_0]^7$ (by construction as finite sums of squares), so any word with two or more coordinates outside $[-B_0, B_0]$ has $\widehat{f}(w) = 0$ identically.
+When exactly one coordinate has magnitude $m = q + L_0 k$ ($k \ge 0$, $X = L_0 k$) beyond $B_0$, split by residue class modulo $L_0 = \operatorname{lcm}_{s \in \mathcal{S}}(2s)$ ($\mathcal{S} = \{1, 2\}$ for doubling tests, $\mathcal{S} = \{1\}$ for ambient tests; modulo $2$ or $4$ for the strictly univariate direct $\T^6$ slices $11$ and $21$, while $111, 1111, 211, 11111$ are pulled back from certified ambient $\T^7$ tests without diagonal tails), letting $q$ be the least permitted integer above $B_0$.
+With scaled integer coefficients $g_s(u, j) \in \Z$ (a property of the specified certificate data), clearing the positive denominator $\prod_{j \in I}(q + X - j)^2$ (degree at most $2|I| - 2$; or $m^2\prod_{j \in I}(q + X - j)^2$, degree at most $2|I|$, in direct slice tests) yields an integer polynomial in $X$ whose exact Newton-basis coefficients are computed by integer forward differences (with a redundant zero check at degree plus one), converted to the standard power basis, and verified nonnegative for all $X \ge 0$ (after finitely many initial steps when needed).
+A degree-five certificate first yields $p_7 \le 2909$, justifying $d = 1 + 1/2909$ for unrestricted and odd free groups (since every nonzero length lies on the grid $N^{-1}\Z$).
+For noncyclic groups, the exponent $E$ is a proper divisor of $N$, so $E \le N/2 \le 1446$, justifying $d = 1 + 1/1800$.
+For distinguished pair relations ($b x_1 = a x_2$ with $\gcd(a, b) = 1$), substituting $t = u x_1 + v x_2$ ($ua + vb = 1$) gives an injective six-parameter embedding into $\T^6$ with exact norm $\|at\| + \|bt\|$.
+
+\begin{table}[ht]
+\centering
+\caption{Certified continuous Fourier upper bounds on $|G|$ for subgroups $G \le \T^7$ (derived from $10$ verification rows across $9$ distinct certificates). All ratios are verified by exact integer arithmetic and rational intervals.}\label{tab:fourier}
+{\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Condition on $G \le \T^7$ & Ord & Free & Verified ratio / notes \\
+\midrule
+Unrestricted & $\le 2892$ & $\le 2882$ & $2892.6695$ ($d=1$), $2882.3603$ ($1{+}1/2909$) \\
+Odd order & $\le 2885$ & $\le 2879$ & $U_0 = 4$: $2885.8922$, $2879.1810$ ($1{+}1/2909$) \\
+Noncyclic & $\le 2892$ & $\le 2878$ & Free at $d = 1 + 1/1800$ ($2878.1207$) \\
+Binary rank $2$ & $\le 2892$ & $\le 2876$ & Multiples of $4$ \\
+Contains $\mathbf{1}/2$ & $\le 2830$ & $\le 2830$ & Even dual ($2830.1924$); $r=2$: $\le 2828$ \\
+Equal chars ($11$) & $\le 1034$ & $\le 1020$ & Six-parameter test (cf.\ $\T^6$ slice) \\
+Doubled char ($12$) & $\le 1533$ & $\le 1533$ & Six-parameter test ($1533.8017$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Using the dual-ray budget at $N \ge 1536$ (upper-rounded budget $894{,}369$ millionths from $894{,}368.72$), patterns $11$ ($1{,}483{,}581$) and $111$ ($969{,}701$) are excluded, while pattern $12$ is excluded by Table~\ref{tab:fourier} and every coordinate has order at least $6$ by Lemma~\ref{lem:tail-proj} and $p_6 = 256$.
+Therefore, for every ordinary admissible $G \le \T^7$ of order $N \ge 1536$, the $14$ signed coordinate characters are distinct and form a sum-free set.
+
+Table~\ref{tab:slices} gives six certified $\T^6$ hyperplane-slice bounds (obtained directly in $(y, x_1, \dots, x_5)$ with distinguished degrees $13$ and $9$ for $11$ and $21$, and by pulling back a degree-$5$ ambient $\T^7$ certificate for the remaining four patterns), together with five 192-bit Arb certified finite-torus Delsarte bounds.
+All eleven certificates pass an independent integer/Arb verifier under optimized Python, alongside five rejected negative controls.
+
+\begin{table}[ht]
+\centering
+\caption{Certified $\T^6$ hyperplane-slice bounds (left, valid for both modes) and 192-bit Arb finite-torus $(\Z/M\Z)^7$ Delsarte bounds (right, ordinary mode).}\label{tab:slices}
+\begin{tabular}{@{}lrrr@{\hspace{1.8em}}rlrr@{}}
+\toprule
+$k \in G^\perp$ & Strict bound & Box / tail & Kills $\ge$ & $M$ & Test & Rows & Bound \\
+\midrule
+$11$ & $998.720137$ & $3528 / 56448$ & $999$ & $6$ & pointwise & $104$ & $\le 1315$ \\
+$111$ & $1469.034203$ & $792 / 11088$ & $1470$ & $7$ & pointwise & $97$ & $\le 1148$ \\
+$21$ & $1527.154629$ & $2520 / 59976$ & $1528$ & $9$ & pointwise & $278$ & $\le 1515$ \\
+$1111$ & $1741.728020$ & $792 / 11088$ & $1742$ & $13$ & group-avg & $176$ & $\le 1617$ \\
+$211$ & $2097.545717$ & $792 / 11088$ & $2098$ & $15$ & group-avg & $511$ & $\le 1856$ \\
+$11111$ & $2012.422401$ & $792 / 11088$ & $2013$ & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notice that $111$ and $21$ are excluded strictly below $1536$, $11$ is excluded for all orders $\ge 999$ (superseding Table~\ref{tab:fourier}), $M = 9$ eliminates all ordinary $3$-groups of exponent dividing $9$ and order $> 1515$, $M = 13$ eliminates $(13,13,13)$, and $M = 15$ eliminates $(3,3,15,15)$ (order $2025$).
+
+\section{Dimension Seven: Complete Spectra Above Rank Two and New Witnesses}\label{sec:dim7-high}
+
+\subsection{Complete spectra for binary ranks $r \ge 3$ and equality at $1536$}
+
+Combining the rank-four enumeration, the five- and six-pivot triangular extensions, the independent rank-three ordinary and strict enumerations, and the rank-one and rank-two dyadic trees at $1536$ yields the following classification.
+
+\begin{theorem}[Dimension seven, $r \ge 3$, and $1536$ equality; computer-assisted]\label{thm:dim7-high}
+Let $G \le \T^7$ be finite with binary rank $r = \dim_{\F_2} G[2]$ and write $m = |G|/2^r$.
+For $r \ge 3$, the complete sets of attainable multipliers $m$ are listed in Table~\ref{tab:rge3}.
+No admissible subgroup exists with $r \ge 7$ (ordinary) or $r \ge 5$ (free).
+Moreover, the ordinary order $1536$ occurs in exactly seven classes up to signed coordinate permutations (all non-Case-1: three at $r = 4$, three at $r = 5$, and one at $r = 6$); ranks $0, 1, 2$ contribute no ordinary subgroup of order $1536$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete attainable multipliers $m = |G|/2^r$ and maximum orders for binary ranks $r \ge 3$ in $\T^7$.}\label{tab:rge3}
+\begin{tabular}{@{}rllrr@{}}
+\toprule
+$r$ & Mode & Attainable multipliers $m = |G|/2^r$ & Max $|G|$ & Classes \\
+\midrule
+$3$ & ordinary & $1$--$118, 120, 121, 122, 124, 125, 126, 128, 132, 135, 144, 162$ & $1296$ & $1$ \\
+$3$ & free & $1$--$104, 106, 109, 111$ & $888$ & $1$ \\
+$4$ & ordinary & $1$--$56, 60, 63, 64, 72, 80, 96$ & $1536$ & $3$ \\
+$4$ & free & $1$--$29, 31, 32, 34$ & $544$ & $2$ \\
+$5$ & ordinary & $1$--$18, 20, 21, 24, 25, 27, 28, 32, 48$ & $1536$ & $3$ \\
+$6$ & ordinary & $1$--$9, 12, 24$ & $1536$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Explicit representatives of the extremal classes above rank two are as follows (verified directly over every nonzero element in \texttt{verify/replay\_witnesses.py} for the displayed generators, with the rank-$4$ and rank-$5$ order-$1536$ lists archived in the campaign evidence):
+\begin{itemize}
+\item \emph{Rank $6$, ordinary $1536$ (unique, $119$ ties):} index coordinates by $\F_2^3 \setminus \{0\}$, let $C$ be the linear forms, and take all $b/4$ with $b \bmod 2 \in C$ and $\sum b_i \equiv 0 \pmod 4$, plus the diagonal thirds $\Z(1,\dots,1)/3$.
+\item \emph{Rank $5$, ordinary $1536$ ($3$ classes, $95, 97, 119$ ties):} block labels $1111222$ with all even-on-each-block half-shifts, plus generator rows over $12$ or $24$ separating the tie counts $119, 97, 95$.
+\item \emph{Rank $4$, ordinary $1536$ ($3$ classes, $107, 91, 97$ ties):} three $\Z/8 \times (\Z/4)^3 \times \Z/3$ parameterizations over denominator $24$.
+\item \emph{Rank $4$, free $544$ ($2$ classes, $\min L = 69/68$, $8$ and $4$ ties):} generated by the $[7,4,3]$ Hamming code $C/2$ (XOR-zero subsets of $\{1,\dots,7\}$), $a/17$, and $w/4$, for
+\[
+  (a, w) \in \bigl\{\bigl((1,1,6,2,3,4,7), (0,1,0,1,0,1,2)\bigr),\;
+                    \bigl((1,1,8,2,2,3,5), (0,1,0,1,0,3,2)\bigr)\bigr\}.
+\]
+\item \emph{Rank $3$, ordinary $1296$ (unique, $55$ ties):} generated over $36$ by the six rows
+\begin{align*}
+  &(4,8,12,0,0,4,16), & &(4,20,0,0,12,16,28), & &(4,20,24,12,0,16,16), \\
+  &(9,9,9,9,9,27,18), & &(0,18,0,0,18,0,0), & &(0,0,18,0,0,18,0).
+\end{align*}
+\item \emph{Rank $3$, free $888$ (unique, $\min L = 223/222$, $2$ ties):} generated by
+the odd row $(1,38,\allowbreak 90,\allowbreak 79,\allowbreak 84,\allowbreak 17,\allowbreak 55)/111$ and half-period masks $15, 52, 67$ (low bit first).
+\end{itemize}
+At order $1536 = 3 \cdot 2^9$, rank $0$ is excluded by parity; the exhaustive dyadic trees of Theorem~\ref{thm:rpivot} in ranks $1$ and $2$ retain $63{,}139$ and $270{,}179$ histories at order $768$ and perform $4{,}040{,}896 = 64 \times 63{,}139$ and $18{,}131{,}648$ final child tests (in rank $2$, histories with $i_{\mathrm{last}} = 1$ branch $96$ ways and those with $i_{\mathrm{last}} = 0$ branch $64$ ways, averaging $67.1$) with zero survivors ($325$ and $297$ CPU seconds).
+In particular, any subgroup beating $p_7 \ge 1536$ or $p_7^* \ge 964$ must have binary rank $r \in \{0, 1, 2\}$.
+
+\subsection{New free lower bounds and Lean~4.37.1 verification}
+
+\begin{theorem}[Improved seven-dimensional free lower bounds]\label{thm:new964}
+We have $p_7^* \ge 964$, strictly exceeding $915$.
+More precisely, there are two distinct free admissible cyclic classes of order $964$ in $\T^7$ (both Case~1, rank $1$; exhaustive cyclic $4p$ enumeration and the rank-$2$ prime-$241$ sweep below show these are the only free classes of order $964$), and free admissible witnesses also exist at order $958$ (cyclic Case~1, rank $1$, weights $4$ and $5$) and order $956$ (non-Case-1, rank $2$).
+\end{theorem}
+
+The witnesses in Table~\ref{tab:witnesses} are directly verified over every nonzero element in \texttt{verify/\allowbreak replay\_witnesses.py}.
+The kernel-checked Lean~v4.37.1 suite (\texttt{module} mode, \texttt{Std}-only, zero custom axioms, \texttt{decide +kernel}, replayed with \texttt{leanchecker}) proves free admissibility of the two explicit order-$964$ cyclic witnesses (\texttt{NewFree964}) and of the $956$ and $932$ rank-two witnesses (\texttt{NewFree956}), alongside general Lean~v4.37.1 proofs of subgroup realization (\texttt{Periodic}) and variable-multiplier Fourier doubling (\texttt{DoubleTest}).
+All finite abelian groups of order $964$ are $C_{964}$ and $C_2^2 \times C_{241}$; the two order-$964$ cyclic classes have distinct minima $967/964 \neq 966/964$, and $C_2^2 \times C_{241}$ is excluded in free mode by the $241 \le p \le 727$ rank-two sweep below.
+The previously known free cyclic example $(27,61,86,198,289,378,386)/915$ has minimum $924/915$ ($6$ ties) and is neither maximal nor unique (there are $18$ free classes at $915$ and $19$ at $921$).
+
+\begin{table}[ht]
+\centering
+\caption{Selected free admissible witnesses in $\T^7$ exceeding $915$ (masks low bit first).}\label{tab:witnesses}
+\begin{tabular}{@{}rrlll@{}}
+\toprule
+$|G|$ & $r$ & Generators & $\min L$ (ties) & Verification \\
+\midrule
+$964$ & $1$ & $(1,21,160,166,228,406,443)/964$ & $967/964$ ($2$) & Lean v4.37.1 \\
+$964$ & $1$ & $(1,41,106,176,293,432,446)/964$ & $966/964$ ($2$) & Lean v4.37.1 \\
+$958$ & $1$ & $(1,166,230,152,228,203,110)/479$, mask $15$ & $962/958$ ($2$) & Exact integer \\
+$958$ & $1$ & $(1,16,172,36,162,201,51)/479$, mask $122$ & $959/958$ ($2$) & Exact integer \\
+$958$ & $1$ & $(1,190,230,211,199,205,157)/479$, mask $55$ & $959/958$ ($6$) & Exact integer \\
+$956$ & $2$ & $(1,4,34,90,12,102,41)/239$, masks $62, 70$ & $482/478$ ($2$) & Lean v4.37.1 \\
+$932$ & $2$ & $(1,9,40,115,34,95,97)/233$, masks $46, 87$ & $470/466$ ($2$) & Lean v4.37.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reductions on Binary Ranks Zero, One, and Two}\label{sec:rank012}
+
+\subsection{Elementary overgroup maxima and noncyclic odd-order reduction}
+
+Exhaustive systematic code searches in $[I_k \mid A]$ establish the following sharp Lee-metric exclusions (dual-verified independently in C++20 and Python):
+$[7,4]_5$ with $d_{\mathrm{Lee}} \ge 5$ is empty (sharp max $4$);
+$[7,3]_7$ with $d_{\mathrm{Lee}} \ge 8$ is empty (sharp max $7$);
+and $[7,3]_{11}$ with $d_{\mathrm{Lee}} \ge 12$ is empty (eliminating $(11,11,11)$ in free mode).
+Extending all canonical elementary subgroups by prime-index chains yields exact maxima over \emph{all} finite overgroups in $\T^7$ (with arbitrary other primary parts), shown in Table~\ref{tab:overgroups}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact maximum orders of admissible subgroups of $\T^7$ containing the indicated elementary subgroup (including all other primary parts).}\label{tab:overgroups}
+\begin{tabular}{@{}lrr@{\hspace{2em}}lrr@{}}
+\toprule
+Subgroup & Ordinary & Free & Subgroup & Ordinary & Free \\
+\midrule
+$C_3^4$ & $972$ & none & $C_{19}^2$ & $722$ & $722$ \\
+$C_5^3$ & $1000$ & $500$ & $C_{23}^2$ & $529$ & $529$ \\
+$C_7^3$ & $686$ & none & $C_{29}^2$ & $841$ & $841$ \\
+$C_{17}^2$ & $867$ & $578$ & $C_{31}^2$ & $961$ & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Combined with Lemma~\ref{lem:elem}(a,b), the $[7,3]_{11}$ free exclusion above, and the finite-torus $M = 13$ bound ($|G| \le 1617$, eliminating $(13,13,13)$), Table~\ref{tab:overgroups} already shows that any odd noncyclic subgroup in the improvement windows $(1536, 2885]$ (ordinary) or $(964, 2879]$ (free) has at most three invariant factors, with $p$-rank $\ge 3$ restricted to $p = 3$ (note $11^3 = 1331$ and $37^2 = 1369$ have no odd multiples in $(1536, 2885]$ since $3 \cdot 1331 = 3993 > 2885$ and $3 \cdot 1369 = 4107 > 2885$).
+
+To build a conservative starting census of odd noncyclic shapes \emph{before} applying Table~\ref{tab:overgroups}, switch to \emph{increasing} invariant factors $s_1 \mid s_2 \mid \dots \mid s_k$ ($s_1 > 1$, so $s_k$ is the exponent and $5 \mid s_1$ forces $5$-rank $k$), and apply only Lemma~\ref{lem:tail-proj} (with $p_6^{\mathrm{odd}} = 195/181$, $p_5^{\mathrm{odd}} = 41/41$, $p_4^{\mathrm{odd}} = 9/5$), Lemma~\ref{lem:elem}(a,b), the exponent pre-filters from Table~\ref{tab:slices} ($s_k = 13 \Rightarrow N \le 1617$, $s_k = 9 \Rightarrow N \le 1515$, $s_k = 7 \Rightarrow N \le 1148$), and the basic rank exclusions ($k \ge 5$ excluded; $k \ge 4$ excluded if free or $5 \mid s_1$; $k \ge 3$ excluded if free and $7 \mid s_{k-2}$). This produces the starting list of $209$ ordinary shapes (orders $1537$ to $2923$: $158$ pairs, $40$ triples, $11$ four-generator shapes) and $278$ free shapes (orders $957$ to $2915$: $224$ pairs, $54$ triples after removing $(7,7,21/35/49)$), totaling $487$ mode-specific shapes.
+
+\begin{theorem}[Odd noncyclic shape reduction; computer-assisted]\label{thm:noncyclic}
+Exhaustive square-base enumeration (using Lemma~\ref{lem:elem}(c) for composite moduli) and prime-index chain exhaustion over $150$ deterministic jobs (with all $840{,}287$ stored base matrices independently verified) exclude $154$ shapes in the initial windows, and applying the current bounds (odd ordinary $\le 2885$, odd free $\le 2879$, $p_7^* \ge 964$) eliminates $8$ more, reducing $487$ shapes to $325$ open shapes:
+\begin{itemize}
+\item \emph{Ordinary ($1537$ to $2885$):} $65$ of $209$ shapes are excluded by enumeration (all $11/11$ four-generator shapes, $33$ of $40$ triples consisting of all $14$ non-$(3,3,m)$ triples $(3,9,63/81/99)$, $(3,15,45)$, $(3,27,27)$, $(9,9,27)$, $(5,5,65/75/85/95/105/115)$, $(7,7,35/49)$ plus $19$ triples $(3,3,m)$, and all $21/21$ pairs with first factor $s_1 \ge 15$), and $4$ further shapes ($(3,963)$, $(3,969)$, $(7,413)$, $(3,3,321)$) exceed $2885$.
+There remain $140$ open shapes: $134$ pairs with $s_1 \le 13$, and exactly $6$ triples: $(3,3,261)$, $(3,3,267)$, $(3,3,279)$, $(3,3,285)$, $(3,3,303)$, and $(3,3,309)$.
+\item \emph{Free ($965$ to $2879$):} $89$ of $278$ shapes are excluded by enumeration (all $54/54$ triples, all $30/30$ pairs with $s_1 \ge 15$, and five pairs $(9,117)$, $(11,99)$, $(11,143)$, $(13,91)$, $(13,117)$), and $4$ further shapes ($(3,321)$, $(3,963)$, $(3,969)$, $(7,413)$) fall outside $(964, 2879]$.
+There remain $185$ open shapes, all pairs with $s_1 \le 13$.
+\end{itemize}
+\end{theorem}
+
+\subsection{Rank-one and rank-two prime sweeps, dyadic limits, and symmetries}
+
+\begin{itemize}
+\item \emph{Rank $1$, weight $2$ (ordinary primes closed):} Using Proposition~\ref{prop:prefix}(b) with exact threshold-bitset intersection in $(s, r) = (a_5 + a_6, a_5 - a_6)$, no ordinary subgroup $G$ of $\T^7$ with $|G| = 2p$ and $G[2] = \langle c/2 \rangle$, $\operatorname{wt}(c) = 2$, exists for any of the $97$ primes $769 \le p \le 1459$ (stage-$1$ survivors drop from $9{,}885{,}235$ at $p = 769$ to $8{,}250$ at $p = 1459$; exact calibration agrees with brute force at $p = 13$ through $47$).
+\item \emph{Rank $1$, weights $3$ through $7$ (partial):} Using Proposition~\ref{prop:prefix}(c), free $\operatorname{wt}(c) = 3$ is empty at $p = 479$ (order $958$; $1{,}210{,}732$ stage-$1$ tuples, $0$ extensions).
+For $\operatorname{wt}(c) \ge 4$, full prime runs over $p \in \{479, 487, 491, 499, 503, 509, 521, 523\}$ yield the three free witnesses of order $958$ at $p = 479$ (Table~\ref{tab:witnesses}; the replay script also checks an additional ordinary-only witness at order $958$ with mask $53$), two ordinary-only rows at $p = 491, 499$ (orders $982, 998$), and zero free rows for every prime $p \in [483, 523]$.
+\item \emph{Rank $2$, $4p$ prime and partial composite/lift sweeps:} Free $4p$ sweeps over all primes $229 \le p \le 239$ yield exactly $5, 1, 3$ free classes at $229, 233, 239$ (giving $956$).
+Extended sweeps covering all $77$ primes $241 \le p \le 727$ find $3$ ordinary and $0$ free planes at $p = 241$ (excluding $C_2^2 \times C_{241}$ in free mode) and zero ordinary or free rank-two planes for all $76$ primes $251 \le p \le 727$.
+All $109$ internal odd composites $d \in [9, 361]$ are complete (zero free hits for $d \ge 243$; only $243, 245, 247, 255, 265, 267$ retain ordinary rows), $9$ of $125$ leaf odd composites ($363, 365, 391, 437, 493, 529, 551, 589, 667$) are complete with zero rows, all $205$ dyadic-lift parent-order tasks (pairing each surviving odd isomorphism type of order $d \in [150, 365]$ with its dyadic height $h \ge 1$ in the improvement window) give zero ordinary hits $\ge 1537$ and zero free hits $\ge 965$, and direct rank-two free orders $960 = 4 \cdot 15 \cdot 16$ (hence also $1920$ by subgroup inheritance) and $1152 = 4 \cdot 9 \cdot 2^5$ (as well as $2304, 4608$) give zero hits.
+(The remaining $116$ leaf composites in $[369, 723]$ and $h \ge 1$ lifts for $65$ ordinary and $69$ free odd $d < 150$, after excluding $d = 15$ via $960$, remain open.)
+\item \emph{Cyclic lifts and multiplier symmetry:} Complete classifications across all applicable ranks exist at free orders $915, 921, 932, 956, 964, 988, 1004, 1024, 1028, 1052$ (and at $980$ in rank $2$ and $1092$ in rank $1$, noting even orders have no rank-$0$ groups and $1092 = 4 \cdot 273$ is also covered in rank $2$ by the internal-composite sweep above), with zero hits above $964$.
+Among free cyclic groups admitting a nontrivial unit multiplier fixing the folded multiset up to global sign, the exact maximum is $936$, uniquely $(1,47,83,112,181,320,442)/936$ ($\min L = 938/936$, attained at $125, 161, 775, 811$).
+For ordinary orders $\ge 1536$, nontrivial odd-order multiplier symmetry is excluded.
+\item \emph{Fixed-odd-part dyadic bounds:} In ranks $1$ and $2$, for odd parts $1, 3, 5, 7$, the ordinary maxima are $512, 768, 640, 896$ (rank $1$) and $1024, 768, 640, 896$ (rank $2$), with rank-two order $1024$ also giving zero free groups; both odd groups of order $9$ fail at $2304$ (ordinary, both ranks) and at $1152$ in rank $2$ (free: all $83$ reduced groups of order $9$, $15$ of type $C_3^2$ and $68$ of type $C_9$, give zero free survivors across $44{,}861{,}152$ child tests at $1152$; rank-$1$ lifts of $d = 9$ at $1152$ remain open).
+Thus $2816 = 11 \cdot 256$ is the only unresolved multiple of $256$ in the ordinary improvement window $(1536, 2892]$ (and the rank-$2$ multiple-of-$4$ free window $(964, 2876]$, since Table~\ref{tab:fourier} caps rank-$2$ free order at $2876$) in both ranks $1$ and $2$.
+\end{itemize}
+
+\section{Asymptotic Growth Bounds}\label{sec:asymptotics}
+
+Put $a_n = (p_n/n!)^{1/n}$ and $a_n^* = (p_n^*/n!)^{1/n}$.
+We establish both the equality of the ordinary and free limits and a new exponential upper bound strictly below $0.694606$ (improving Blichfeldt's $0.7595$ \cite{Blichfeldt1936} and applying equally to the reciprocal covolume of arbitrary full lattices with nonzero $\ell_1$-minimum at least $1$; compare also Fejes T\'oth, Fodor, and V\'igh \cite{FTFV2015} for general non-lattice packings).
+
+\begin{theorem}[Asymptotic bounds]\label{thm:asymp}
+The ordinary and free normalized extremal sequences share the same lower and upper limits, satisfying
+\begin{equation}\label{eq:asymp}
+  \frac{1}{2} \;\le\; \liminf_{n\to\infty} a_n^* = \liminf_{n\to\infty} a_n
+  \;\le\; \limsup_{n\to\infty} a_n^* = \limsup_{n\to\infty} a_n
+  \;<\; 0.694606.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We divide the proof into three self-contained parts: a multi-direction spherical-kernel inequality, a rotated threshold embedding giving the upper bound, and a random-homomorphism transfer equating the ordinary and free limits.
+
+\medskip\noindent\textbf{Step 1: Multi-direction spherical-kernel matrix.}
+Put $h(r) = (1+r)\log(1+r) - r\log r$ and $s(r) = 2\sqrt{r(1+r)}/(1+2r)$ for $r > 0$ (the Kabatiansky--Levenshtein rate and Gegenbauer root limit \cite{KL1978}).
+Fix finitely many positive parameters $r_1, \dots, r_J$.
+For $n \ge 3$, let $V_\ell$ be the space of degree-$\le \ell$ spherical polynomials on $S^{n-1}$ orthogonal to lower degrees; dividing by $\sum x_i^2 - 1$ leaves a polynomial linear in $x_n$ whose vanishing on both hemispheres forces the remainder to vanish, giving $d_\ell = \dim V_\ell = \binom{n+\ell-1}{\ell} - \binom{n+\ell-3}{\ell-2}$.
+The rotation-invariant reproducing kernel of $V_\ell$ has diagonal value $d_\ell$ and equals $\sqrt{d_\ell}\,P_\ell(t)$ in the inner product $t$, where $P_\ell$ has unit $L^2$-norm with respect to normalized surface measure on $S^{n-1}$, $P_\ell(1) = \sqrt{d_\ell}$, exact degree $\ell$, parity $\ell$, and is a positive semidefinite kernel on $S^{n-1}$.
+Self-adjointness of multiplication by $t$ and evaluation at $t = 1$ give the three-term recurrence
+\[
+  t P_\ell(t) = b_\ell P_{\ell+1}(t) + b_{\ell-1} P_{\ell-1}(t),
+  \qquad b_\ell = \sqrt{\frac{(\ell+1)(n+\ell-2)}{(n+2\ell)(n+2\ell-2)}}, \qquad b_{-1} = 0.
+\]
+For each $r = r_j$, form the consecutive block of length $m = \lfloor \sqrt{n} \rfloor$ ending at $\lfloor nr \rfloor$, and set $F_j(t) = \sum_{k=1}^m c_k P_{\lfloor nr \rfloor - m + k}(t)$ with $c_k \propto \sin(\pi k/(m+1))$ normalized so $\sum_{k=1}^m c_k^2 = 1$.
+By the sine addition identity and positivity at the block endpoints, $(t - \rho_j)F_j(t)$ is a nonnegative combination of the $P_\ell$, where $\rho_j = 2\cos(\pi/(m+1))\min b_\ell$ over the block's internal edges, and $\rho_j \to s(r_j)$ as $n \to \infty$.
+By Cauchy--Schwarz and Stirling's formula, $F_j(1)^2 \le \sum_{\ell \le nr_j} d_\ell \le \exp(nh(r_j) + o(n))$.
+Moreover, $F_j^2 - 1$ is positive semidefinite: the feature vectors for $F_j^2$ are tensor squares of those for $F_j$, whose average over $S^{n-1}$ has inner product $1$ with each feature vector (by orthonormality of the $P_\ell$) and unit norm, so centering by that average gives $F_j^2 - 1 \succeq 0$.
+
+Now let $M$ unit vectors in $\R^n$ be given for each $j = 1, \dots, J$, with Gram matrices $T_j$.
+Evaluate the entrywise product kernel $W = \prod_{j=1}^J F_j(T_j)^2$.
+Entrywise products preserve positive semidefiniteness (Schur product theorem), and expanding $F_j^2 = 1 + (F_j^2 - 1)$ gives $W - \mathbf{1}\mathbf{1}^T \succeq 0$, while factoring $(T_j - \rho_j)F_j(T_j)$ with $F_j(T_j)$ and the remaining squares gives $(T_j - \rho_j) \circ W \succeq 0$.
+Summing against the all-ones vector yields a positive semidefinite matrix $W$ with nonnegative entries satisfying
+\[
+  \sum W \ge M^2, \qquad W_{ii} \le \exp\Bigl(n\sum_{j=1}^J h(r_j) + o(n)\Bigr), \qquad \sum W \circ T_j \ge (s(r_j) - o(1))\sum W,
+\]
+with $o(1)$ and $o(n)$ error terms independent of $M$ and the vectors.
+
+\medskip\noindent\textbf{Step 2: Rotated threshold embedding and exact rational certification.}
+Let $Q : (0,1) \to \R$ be a quantile function with $Q(1/2) = 0$ and derivative $q = Q'$ bounded above and below by positive multiples of $(u(1-u))^{-1}$.
+For $U \sim \mathrm{Unif}(0,1)$, $X = Q(U)$ has differential entropy $H = \int_0^1 \log q(u)\,du$.
+In $L^2(0,1)$, define the zero-mean threshold feature $b(U)(t) = \sqrt{q(t)}(\mathbf{1}_{U > t} - (1 - t))$, which satisfies $\mathbb{E}\|b(U)\|^2 = A := \int_0^1 q(t)t(1-t)\,dt$ and $\|b(u) - b(u')\|^2 = |Q(u) - Q(u')|$.
+Choose finitely many orthonormal directions $e_1, \dots, e_J \in L^2(0,1)$ with $A_j = \mathbb{E}\langle b(U), e_j \rangle^2 > 0$, and take $s_j = s(r_j)$ nonincreasing.
+
+For an independent $n$-sample, restrict to the typical set where the average negative log density, average squared norm, and all $J$ projected average squared norms lie within $\eta > 0$ of their means.
+By the weak law of large numbers this set has volume at least $(1 - o(1))\exp(n(H - \eta))$.
+Scaling an extremal lattice (of reciprocal covolume $p_n$, or any full lattice of $\ell_1$-minimum $\ge 1$) by $nD_0$ for fixed $D_0 > 2(A - \sum_{j=1}^J s_j A_j)$, averaging over a fundamental cell gives a translate containing $M \ge (1 - o(1)) p_n (nD_0)^{-n} \exp(n(H - \eta))$ lattice points in the typical set.
+Taking their normalized $n$-fold features divided by $\sqrt{n}$, the total Gram matrix $T$ has diagonal at most $A + \eta$ and off-diagonal entries at most $A + \eta - D_0/2$ (by the $\ell_1$ separation $nD_0$).
+Applying Step~1 to the normalized projected $n$-vectors (whose unnormalized Gram matrices differ from $A_j T_j$ by at most $\eta < \min_j A_j$), the residual Gram matrix $T - \sum_{j=1}^J A_j T_j$ is positive semidefinite up to $O(\eta)$, so its entrywise product with $W \succeq 0$ has nonnegative sum up to $O(\eta)\sum W$:
+\[
+  \Bigl(\sum_{j=1}^J s_j A_j - O(\eta) - o(1)\Bigr)\sum W \le \sum W \circ T \le (A + \eta - D_0/2)\sum W + (D_0/2)\operatorname{tr} W.
+\]
+Since $D_0/2 > A - \sum s_j A_j$, for small $\eta$ and large $n$ there is a constant $C_1 = C_1(D_0, \eta) > 0$ such that $M^2 \le \sum W \le C_1 \operatorname{tr} W \le C_1 M \exp(n\sum_{j=1}^J h(r_j) + o(n))$, whence $M \le \exp(n\sum_{j=1}^J h(r_j) + o(n))$.
+Applying Stirling's formula, then letting $\eta \downarrow 0$ and $D_0 \downarrow 2(A - \sum s_j A_j)$, yields
+\begin{equation}\label{eq:rate-raw}
+  \limsup_{n\to\infty} a_n \le 2e\Bigl(A - \sum_{j=1}^J s_j A_j\Bigr)\exp\Bigl(\sum_{j=1}^J h(r_j) - H\Bigr).
+\end{equation}
+
+Now choose zero-mean polynomials $f_1, \dots, f_J$ on $(0,1)$ whose uniform-measure Gram matrix satisfies $G_f \preceq I$.
+Define $w_j(t) = \int_t^1 f_j(u)\,du$, $P(t) = \sum_{j=1}^J s_j w_j(t)^2 / (t(1-t))$, and $q(t) = (t(1-t)(1 - P(t)))^{-1}$.
+By duality, $G_f \preceq I$ implies $\sum_j \langle g, f_j \rangle^2 \le \|g\|^2$; applying this to the centred indicator $\mathbf{1}_{u > t} - (1-t)$ gives $0 \le P(t) \le s_1 < 1$, so $q$ satisfies the regularity hypotheses.
+Selecting orthonormal $e_1, \dots, e_J \in L^2(0,1)$ successively spanning $\mathbb{E}[b(U) f_j(U)] = \sqrt{q}\,w_j$ (extending the span if needed so all $A_j > 0$), each prefix satisfies $\sum_{i \le k} A_i \ge \sum_{j \le k} \int_0^1 q w_j^2$, and summation by parts with $s_j$ nonincreasing gives $A - \sum_{j=1}^J s_j A_j \le \int_0^1 q(t) t(1-t)(1 - P(t))\,dt = 1$.
+Since $H = \int_0^1 \log\frac{1}{t(1-t)}\,dt - \int_0^1 \log(1 - P(t))\,dt = 2 - \int_0^1 \log(1 - P(t))\,dt$, \eqref{eq:rate-raw} simplifies to
+\begin{equation}\label{eq:rate-final}
+  \log \limsup_{n\to\infty} a_n \le \log 2 - 1 + \sum_{j=1}^J h(r_j) + \int_0^1 \log(1 - P(t))\,dt.
+\end{equation}
+Notice that $J = 0$ already gives $\limsup a_n \le 2/e \approx 0.73576$.
+In \texttt{verify/\allowbreak verify\_\allowbreak asymptotic\_\allowbreak rate.py} (with $24$ explicit shifted-Legendre polynomials of degrees $1, \dots, 24$, represented as $24 \times 25$ rational coefficients and automatically zero-mean on $(0,1)$, in \texttt{verify/\allowbreak rate\_\allowbreak parameters.txt}), exact rational arithmetic (\texttt{fractions.\allowbreak Fraction}) enforces $1 > s_1 \ge \dots \ge s_{24} > 0$, verifies $G_f \preceq I$ via Gershgorin row-sum bounds, encloses each $r_j$ above via $(1 + 2r_j)^2(1 - s_j^2) \ge 1$ (valid since $h$ is increasing on $(0, \infty)$ and reducing $s(r_j)$ to $s_j$ only strengthens the upper bound), integrates the twelve-term truncated Taylor series $-\sum_{k=1}^{12} \frac{1}{k}\int_0^1 P(t)^k\,dt \ge \int_0^1 \log(1 - P(t))\,dt$ exactly, and encloses all logarithms via range-reduced $\operatorname{artanh}$ series, certifying $\log \limsup a_n < \log(0.694606)$ with log margin $6.82856 \times 10^{-7}$ (and rejecting $0.694605$ as a negative control).
+
+\medskip\noindent\textbf{Step 3: Lower bound and equality of ordinary and free limits.}
+For large $n$, by Bertrand's postulate choose a prime $M \in [n!/(8 \cdot 2^n), n!/(4 \cdot 2^n)]$.
+For a uniformly random vector $v \in (\Z/M\Z)^n$, every nonzero multiple $kv$ ($1 \le k < M$) is uniform on $(\Z/M\Z)^n$; the number of points $x \in (\Z/M\Z)^n$ with $\sum_{i=1}^n w_M(x_i) \le M$ is bounded by $(1 + o(1)) 2^n M^n / n!$, so by the union bound over the $(M - 1)/2$ pairs $\pm k$ the probability that $\langle v/M \rangle$ fails free admissibility is at most $(1 + o(1)) \frac{M}{2} \cdot 2^n / n! < 1$.
+Thus $p_n^* \ge M \ge n!/(8 \cdot 2^n)$ and $\liminf_{n\to\infty} a_n^* \ge 1/2$.
+
+Finally, let $H \le \T^n$ be an optimal ordinary subgroup of order $p_n$, corresponding to a superlattice $\Lambda \supset \Z^n$.
+The total number of boundary points $x \in H$ with $L(x) = 1$ is at most $3^n$: if two distinct representatives $u, v \in \Lambda \cap B_1^n$ lay in the same coset of $3\Lambda$, then $(u - v)/3 \in \Lambda \setminus \{0\}$ would satisfy $\|(u - v)/3\|_1 \le 2/3 < 1$, contradicting admissibility.
+Moreover, for each $m \ge 2$, any boundary element $x \in H$ of order $m$ has $m x \in \Z^n$ and $\sum_{i=1}^n w_m(m x_i) = m$; choosing $m$ signed unit steps among the $n$ coordinates shows there are at most $\binom{2n + m - 1}{m} \le (2n + m)^m$ boundary elements of order $m$.
+For any integer $k \ge \lceil 3n/\log n \rceil$, pick a free subgroup $K \le \T^k$ of order $|K| \ge k!/(8\cdot 2^k)$, and let $\varphi : H \to \T^k/K$ be a uniformly random homomorphism into the $k$-torus quotient (picking independent uniform images in the $d_j$-torsion of $\T^k/K$ for cyclic generators of $H = \prod_j C_{d_j}$).
+For any boundary point $x \in H$ of order $m$, $\varphi(x) = 0$ occurs with probability $m^{-k}$.
+Splitting at $m_0 = \lceil \sqrt{n} \rceil$, the union bound over all boundary points of $H$ is at most
+\[
+  \sum_{m=2}^{m_0} (2n + m)^m m^{-k} + 3^n m_0^{-k}
+  \le \sqrt{n}\,\exp\Bigl((\sqrt{n} + 1)\log(3n) - \frac{3\log 2}{\log n}\,n\Bigr) + \bigl(3 e^{-3/2}\bigr)^n < 1
+\]
+for all sufficiently large $n$ (since $3 e^{-3/2} \approx 0.6694 < 1$).
+Hence some $\varphi$ maps every boundary point of $H$ outside $K$, lifting $H$ to a free subgroup of $\T^{n+k}$ of order $p_n |K|$ (every coset of $K$ above $x \in H$ with $L(x) = 1$ has strictly positive extra weight in $\T^k$, while $K$ is free on $x = 0$).
+Thus $p_{n+k}^* \ge p_n |K|$ (while trivially $p_n^* \le p_n$, so $1/2 \le \liminf a_n^* \le \limsup a_n \le 1$).
+Taking $k = \lceil 3n/\log n \rceil$ gives $\log\bigl(8\cdot 2^k \binom{n+k}{k}\bigr) = o(n)$ and hence $\limsup a_n^* = \limsup a_n$.
+For the lower limit, for every large $N$ set $n = N - \lceil 4N/\log N \rceil$ and $k = N - n = \lceil 4N/\log N \rceil$; since $k \ge \lceil 3n/\log n \rceil$ (and the union bound is decreasing in $k$) while $k = o(N)$, we obtain $p_N^* \ge p_n |K|$ for every large $N$, yielding $\liminf a_n^* = \liminf a_n$.
+\end{proof}
+
+\section{Open Problems}\label{sec:open}
+
+The following questions from Minkowski's problem remain open:
+\begin{enumerate}
+\item Determine the exact unrestricted values $p_7 \in [1536, 2892]$ and $p_7^* \in [964, 2882]$ (and the global Case-1 versus non-Case-1 split at $n = 7$).
+The remaining obligations lie in binary ranks $0, 1, 2$:
+\begin{itemize}
+\item rank $0$: odd cyclic primes $p \in [965, 2879]$ (estimated baseline cost $\approx 1.3 \times 10^4$ ARM64 core-hours; two-dimensional arc consistency kills $81\%$ to $100\%$ of random $5$-prefixes for $p \ge 1543$, awaiting a sub-$3\,\mu\text{s}$ implementation), odd cyclic composite orders in $[965, 2885]$ (ordinary window $[1537, 2885]$ and free window $[965, 2879]$), and the $325$ remaining odd noncyclic shapes ($134$ ordinary pairs, $6$ ordinary triples $(3,3,261/267/279/285/303/309)$, and $185$ free pairs, all with $s_1 \le 13$);
+\item rank $1$: weights $w \ge 3$ ($\operatorname{wt}(c) = 3$ primes $487 \le p \le 1439$ free and $769 \le p \le 1439$ ord; $\operatorname{wt}(c) \ge 4$ closed free through $p = 523$, open for $541 \le p \le 1439$ free and $769 \le p \le 1439$ ord; composites and $h \ge 1$ dyadic lifts via Theorem~\ref{thm:rpivot}, including $d = 9$ free $1152$ and $d = 11$ lift $2816$) and weight $2$ composites and $h \ge 1$ lifts;
+\item rank $2$: the remaining $116$ leaf odd composites in $[369, 723]$ and $h \ge 1$ dyadic lifts for $65$ ordinary and $69$ free odd $d < 150$ (note $d = 9$ free $1152, 2304, 4608$ and $d = 15$ free $960, 1920$ are closed in rank $2$ above, while $2816$ remains open inside the $d = 11$ lifts).
+\end{itemize}
+\item Determine exact values of $p_n$ and $p_n^*$ for $n \ge 8$.
+\item Determine whether $(p_n/n!)^{1/n}$ converges and find the common upper limit in $[1/2, 0.694606)$.
+\end{enumerate}
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+All explicit witness verifications reported as formal were checked by unmodified stock Lean~4, all Fourier, finite-torus, and asymptotic-rate bounds were independently verified using exact integer, rational-interval, and 192-bit Arb arithmetic, and the finite classifications rely on deterministic C++20 enumerations with written coverage proofs and replay logs.
+
+\begin{thebibliography}{12}
+
+\bibitem{Bantegnie1968}
+R.~Bantegnie,
+\emph{Le ``Probl\`eme des Octa\`edres'' en dimension $5$},
+Acta Arith.\ \textbf{14} (1968), no.~2, 185--202.
+
+\bibitem{Blichfeldt1936}
+H.~F.~Blichfeldt,
+\emph{A new upper bound to the minimum value of the sum of linear homogeneous forms},
+Monatsh.\ Math.\ Phys.\ \textbf{43} (1936), 410--414.
+
+\bibitem{Brunngraber1944}
+E.~Brunngraber,
+Dissertation, Universit\"at Wien, 1944 (cited in \cite{Mordell1960,WXZ2026}).
+
+\bibitem{CusickWolfskill1988}
+T.~W.~Cusick and J.~Wolfskill,
+\emph{Lattice octahedra and sums of powers of linear forms},
+J.\ London Math.\ Soc.\ (2) \textbf{38} (1988), 207--215.
+
+\bibitem{FTFV2015}
+G.~Fejes T\'oth, F.~Fodor, and V.~V\'igh,
+\emph{The packing density of the $n$-dimensional cross-polytope},
+Discrete Comput.\ Geom.\ \textbf{54} (2015), no.~1, 182--194.
+
+\bibitem{KL1978}
+G.~A.~Kabatiansky and V.~I.~Levenshtein,
+\emph{Bounds for packings on a sphere and in space},
+Probl.\ Inf.\ Transm.\ \textbf{14} (1978), 1--17.
+
+\bibitem{Kovacevic2022}
+M.~Kova\v{c}evi\'c,
+\emph{Lattice packings of cross-polytopes from Reed--Solomon codes and Sidon sets},
+Bull.\ London Math.\ Soc.\ \textbf{54} (2022), no.~6, 2372--2378, \href{https://doi.org/10.1112/blms.12699}{doi:10.1112/blms.12699}.
+
+\bibitem{Minkowski1904}
+H.~Minkowski,
+\emph{Dichteste gitterf\"ormige Lagerung kongruenter K\"orper},
+Nachr.\ Ges.\ Wiss.\ G\"ottingen (1904), 311--355.
+
+\bibitem{Minkowski1907}
+H.~Minkowski,
+\emph{Diophantische Approximationen},
+Teubner, Leipzig, 1907, Ch.~III, \S 16, 97--101.
+
+\bibitem{Mordell1960}
+L.~J.~Mordell,
+\emph{Lattice octahedra},
+Canad.\ J.\ Math.\ \textbf{12} (1960), 297--302.
+
+\bibitem{WXZ2026}
+S.~Wang, Y.~Xiang, and Y.~Zhang,
+\emph{Classification of lattice cross-polytopes in dimensions five and six},
+unrefereed preprint, arXiv:2612.28385 (2026).
+
+\bibitem{Wolff1954}
+K.~H.~Wolff,
+Dissertation, Universit\"at Wien, 1954 (cited in \cite{Mordell1960,WXZ2026}).
+
+\end{thebibliography}
+
+\end{document}

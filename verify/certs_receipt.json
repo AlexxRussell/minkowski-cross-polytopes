@@ -1,0 +1,65 @@
+{
+  "delsarte_certs": [
+    {
+      "file": "cert_M6_ord.json",
+      "sha256": "38481befe5410da2575898a7ad4f60930616fe45b34ac5d2349d0a6c7f8c3598",
+      "M": 6,
+      "floor_bound": 1315,
+      "upper_bound": "65750080269/50000000",
+      "checked_bad_orbits": 104,
+      "max_fx_upper_over_denom": -8.573999999999996e-05,
+      "worst_orbit": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "file": "cert_M7_ord.json",
+      "sha256": "f22adc7a0f6c20e16777c33c6b2ad98e20dcf4e36e63f56d82898217cbe5e886",
+      "M": 7,
+      "floor_bound": 1148,
+      "upper_bound": "14357015741/12500000",
+      "checked_bad_orbits": 97,
+      "max_fx_upper_over_denom": -8.481483513776746e-05,
+      "worst_orbit": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "file": "cert_M9_ord.json",
+      "sha256": "a0b6046e4f6bba27a140e3019d978604a0e95cef2c35ae7821ca50706a149a3d",
+      "M": 9,
+      "floor_bound": 1515,
+      "upper_bound": "75778474811/50000000",
+      "checked_bad_orbits": 278,
+      "max_fx_upper_over_denom": -8.180723198496822e-05,
+      "worst_orbit": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "sha256": {
+    "cert_M6_ord.json": "38481befe5410da2575898a7ad4f60930616fe45b34ac5d2349d0a6c7f8c3598",
+    "cert_M7_ord.json": "f22adc7a0f6c20e16777c33c6b2ad98e20dcf4e36e63f56d82898217cbe5e886",
+    "cert_M9_ord.json": "a0b6046e4f6bba27a140e3019d978604a0e95cef2c35ae7821ca50706a149a3d",
+    "short_perp_bounds.py": "a2e5d9b1f5d152f996ad5c37b0f0db23044d154916968c330b910b2431d2f16e",
+    "replay_witnesses.py": "5111f6a718f4a97d6616554f425a2775a214c3b445ed8fe8110348abf78430e2"
+  }
+}

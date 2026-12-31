@@ -1,0 +1,4 @@
+directions= 0 upper=0.736 log_margin=3.276591867939e-04
+directions= 1 upper=0.70 log_margin=2.018290945011e-03
+directions=24 upper=0.694606 log_margin=6.828560045790e-07
+PASS: exact rational 24-direction bound < 0.694606 verified (negative control 0.694605 rejected).

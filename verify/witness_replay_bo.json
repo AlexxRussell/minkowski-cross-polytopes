@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "checked_witnesses": 26,
+  "negative_control_rejected": true,
+  "witnesses": [
+    {
+      "name": "d4_ord_18",
+      "order": 18,
+      "ord2": 2,
+      "min_num": 6,
+      "den": 6,
+      "ties": 16
+    },
+    {
+      "name": "d5_ord_64",
+      "order": 64,
+      "ord2": 4,
+      "min_num": 8,
+      "den": 8,
+      "ties": 34
+    },
+    {
+      "name": "d6_free_194",
+      "order": 194,
+      "min_num": 196,
+      "den": 194,
+      "ties": 12
+    },
+    {
+      "name": "d6_free_160_nonc1",
+      "order": 160,
+      "ord2": 4,
+      "min_num": 83,
+      "den": 80,
+      "ties": 4
+    },
+    {
+      "name": "d6_ord_256_c1",
+      "order": 256,
+      "ord2": 16,
+      "min_num": 16,
+      "den": 16,
+      "ties": 63,
+      "ball_le_116": 133
+    },
+    {
+      "name": "d6_ord_256_c2",
+      "order": 256,
+      "ord2": 8,
+      "min_num": 16,
+      "den": 16,
+      "ties": 63,
+      "ball_le_116": 141
+    },
+    {
+      "name": "d6_ord_256_c3",
+      "order": 256,
+      "ord2": 16,
+      "min_num": 16,
+      "den": 16,
+      "ties": 63,
+      "ball_le_116": 61
+    },
+    {
+      "name": "d6_ord_256_c4",
+      "order": 256,
+      "ord2": 8,
+      "min_num": 16,
+      "den": 16,
+      "ties": 47,
+      "ball_le_116": 117
+    },
+    {
+      "name": "d6_ord_256_c5",
+      "order": 256,
+      "ord2": 8,
+      "min_num": 16,
+      "den": 16,
+      "ties": 47,
+      "ball_le_116": 125
+    },
+    {
+      "name": "d6_ord_256_c6",
+      "order": 256,
+      "ord2": 4,
+      "min_num": 16,
+      "den": 16,
+      "ties": 54,
+      "ball_le_116": 109
+    },
+    {
+      "name": "d6_ord_256_c7",
+      "order": 256,
+      "ord2": 4,
+      "min_num": 16,
+      "den": 16,
+      "ties": 54,
+      "ball_le_116": 93
+    },
+    {
+      "name": "d7_free_964_1",
+      "order": 964,
+      "min_num": 967,
+      "den": 964,
+      "ties": 2
+    },
+    {
+      "name": "d7_free_964_2",
+      "order": 964,
+      "min_num": 966,
+      "den": 964,
+      "ties": 2
+    },
+    {
+      "name": "d7_free_936_sym",
+      "order": 936,
+      "min_num": 938,
+      "den": 936,
+      "ties": 4
+    },
+    {
+      "name": "d7_free_915_prev",
+      "order": 915,
+      "min_num": 924,
+      "den": 915,
+      "ties": 6
+    },
+    {
+      "name": "d7_free_958_m15",
+      "order": 958,
+      "min_num": 962,
+      "den": 958,
+      "ties": 2
+    },
+    {
+      "name": "d7_free_958_m122",
+      "order": 958,
+      "min_num": 959,
+      "den": 958,
+      "ties": 2
+    },
+    {
+      "name": "d7_free_958_m55",
+      "order": 958,
+      "min_num": 959,
+      "den": 958,
+      "ties": 6
+    },
+    {
+      "name": "d7_ord_958_m53",
+      "order": 958,
+      "min_num": 958,
+      "den": 958,
+      "ties": 4
+    },
+    {
+      "name": "d7_free_956",
+      "order": 956,
+      "min_num": 482,
+      "den": 478,
+      "ties": 2
+    },
+    {
+      "name": "d7_free_932",
+      "order": 932,
+      "min_num": 470,
+      "den": 466,
+      "ties": 2
+    },
+    {
+      "name": "d7_free_888",
+      "order": 888,
+      "min_num": 223,
+      "den": 222,
+      "ties": 2
+    },
+    {
+      "name": "d7_ord_1296",
+      "order": 1296,
+      "ord2": 8,
+      "min_num": 36,
+      "den": 36,
+      "ties": 55
+    },
+    {
+      "name": "d7_free_544_1",
+      "order": 544,
+      "ord2": 16,
+      "min_num": 69,
+      "den": 68,
+      "ties": 8
+    },
+    {
+      "name": "d7_free_544_2",
+      "order": 544,
+      "ord2": 16,
+      "min_num": 69,
+      "den": 68,
+      "ties": 4
+    },
+    {
+      "name": "d7_ord_1536_r6",
+      "order": 1536,
+      "ord2": 64,
+      "min_num": 12,
+      "den": 12,
+      "ties": 119
+    }
+  ]
+}

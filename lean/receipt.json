@@ -1,0 +1,24 @@
+{
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "mode": "module",
+  "flags": [
+    "-t0",
+    "-j2",
+    "-DwarningAsError=true"
+  ],
+  "mathlib_rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "scope": "NewFree964 certifies both free cyclic order-964 classes (min 967/964 and 966/964; p_7^* >= 964); NewFree956 certifies non-Case-1 free C_2^2 x C_239 (order 956, min 482/478) and C_2^2 x C_233 (order 932, min 470/466); Periodic proves general realization of additive subgroups; DoubleTest proves general Fourier doubling bound including the subspace dual-restriction variant.",
+  "sha256": {
+    "src/NewFree956.lean": "80c7acac160dc6fd9581cb13afe066e7661423c0dedf7c78b31e2be21f549a6f",
+    "src/NewFree964.lean": "95a55746693a064efa807d951c69f8b7d95fa4bfe1a563b64def7de7464280e1",
+    "src/Periodic.lean": "5a227a9fe2b5e0be1a05659ea6268a469469f58a3e9988b56733413fef99be02",
+    "src/DoubleTest.lean": "621d7fd87200b609363a9a7386fa0facc3bfe2ec041d578b59860268ccb32230",
+    "AuditNewFree.lean": "0ea6b76b1fc269e95ee00b8323ef8e1e8a77995e02ceaca07f8d4d6e01616308",
+    "AuditNewFree964.lean": "89c656e4d1401a22fa246d9f472e2896d4b735a6fbf165cf53487dc19fbcafa7",
+    "AuditPD.lean": "fb3f2142ffaa4824326109cdf3020bdc8ffbfa1dd08a50d6db51e553d84985f7",
+    "audit_newfree.log": "dffec02c0c2d291593668717db468f45cbc9fd3e2b73a519e5a87d546701928d",
+    "audit_newfree964.log": "4654c9cbf0c2f5a33f6f69f2a89beffc73c53895687b8326f3ea4326baa6816d",
+    "audit_pd.log": "323ace04b29320eb5434a3e56f5dacd28f74ad3e8f99d42a55c2bfd796a13331",
+    "leanchecker.log": "c6917eed4931e9a2943fb4fd650214722ca1ff6129674727fe3053262d4fbad6"
+  }
+}

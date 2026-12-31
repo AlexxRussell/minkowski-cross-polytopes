@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "title": "Lattice Cross-Polytopes in Dimensions Six and Seven: Classifications, Certified Bounds, and Structural Reductions",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-31",
+    "description": "Computer-assisted classification of non-Case-1 admissible superlattices for the unit cross-polytope in dimension six (p_6 = 256, p_6^* = 194, p_5 = 64), complete dimension-seven spectra for binary ranks r >= 3 and equality at 1536, improved free lower bound p_7^* >= 964 (kernel-checked in Lean v4.37.1 alongside 956 and 932), certified Fourier bounds (1536 <= p_7 <= 2892, 964 <= p_7^* <= 2882), structural and finite-torus exclusions, and odd noncyclic shape reduction (487 to 325). Unrestricted p_7, p_7^*, n >= 8, and the exact asymptotic base remain open.",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "lattice cross-polytope",
+      "Lee metric",
+      "Minkowski",
+      "admissible superlattice",
+      "Delsarte linear programming",
+      "trigonometric polynomials",
+      "finite abelian group"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original verification code and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/minkowski-cross-polytopes/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}
